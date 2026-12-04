@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Student Portal | Skyline Computers Srinagar</title>
+  <meta name="theme-color" content="#0b1120">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://vmhzzobzqqtalsyqmpwr.supabase.co" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fontawesome/5.15.4/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="image-112.webp" imagesrcset="image-112.webp 112w, image.webp 500w" imagesizes="38px" type="image/webp">
+  <link rel="stylesheet" href="assets/css/portal.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3/dist/umd/supabase.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --bar: #0b1120;
+      --slate: #1e293b;
+      --blue: #1e40af;
+      --blue-hi: #2563eb;
+      --amber: #f59e0b;
+      --bg: #f1f5f9;
+      --ink: #0f172a;
+      --mut: #64748b;
+      --line: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, .05);
+      --shadow-md: 0 10px 28px -4px rgba(15, 23, 42, .09), 0 4px 10px -2px rgba(15, 23, 42, .04);
+      --shadow-lg: 0 24px 54px -12px rgba(2, 6, 23, .45);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font: 400 15px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    h1, h2, h3, h4, h5 {
+      margin: 0;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+      width: 100%;
+    }
+
+    /* Native App Top Bar with Left Hamburger */
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
+      padding-top: env(safe-area-inset-top, 0px);
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 14px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .hamburger-btn:active {
+      transform: scale(0.94);
+      background: #e2e8f0;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-link img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+
+    .brand-title .sk { color: #dc2626; }
+    .brand-title .cm { color: #0284c7; }
+
+    .brand-sub {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .brand-sub em {
+      font-style: normal;
+      color: #d97706;
+    }
+
+    /* Left-Side Half-Screen Overlay Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.42);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .left-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+      width: 72%;
+      max-width: 280px;
+      min-width: 240px;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+      transform: translateX(-100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .left-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .drawer-head-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .drawer-head-brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .drawer-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #64748b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .drawer-nav {
+      padding: 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      background: transparent;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .drawer-link:hover {
+      background: #f8fafc;
+    }
+
+    .drawer-link i {
+      width: 18px;
+      text-align: center;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .drawer-link.active {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .drawer-link.active i {
+      color: #1e40af;
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 8px 4px;
+    }
+
+    .drawer-official-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #0f172a;
+    }
+
+    .drawer-official-btn:active {
+      opacity: 0.92;
+    }
+
+    .drawer-review-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .drawer-review-btn i {
+      color: #d97706;
+    }
+
+    .drawer-review-btn:active {
+      background: #f8fafc;
+    }
+
+    .drawer-contact {
+      margin-top: auto;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #475569;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .drawer-contact-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 1px;
+    }
+
+    .drawer-contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: #334155;
+    }
+
+    .drawer-contact-row i {
+      width: 13px;
+      text-align: center;
+      margin-top: 3px;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    .drawer-contact-row a {
+      color: #1e40af;
+      font-weight: 500;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .drawer-foot {
+      padding: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font: 700 15px "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.15s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.7; cursor: wait; }
+
+    .btn.b {
+      background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px -4px rgba(30, 64, 175, 0.45);
+    }
+
+    .btn.a {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      color: #0f172a;
+      box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn.o {
+      background: #fff;
+      color: #1e293b;
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn.x {
+      background: #fef2f2;
+      color: #dc2626;
+      border-color: #fecaca;
+      min-height: 42px;
+      font-size: 14px;
+    }
+
+    .btn.w { width: 100%; }
+
+    /* Hero Section */
+    .hero {
+      background-color: var(--navy);
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(30, 64, 175, 0.45) 0%, transparent 50%),
+        radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+      background-size: 100% 100%, 20px 20px;
+      color: #fff;
+      padding: 28px 0 34px;
+    }
+
+    .hero.login-mode {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 32px 0 44px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(30, 42, 94, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      color: var(--amber);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin: 8px 0 4px;
+    }
+
+    .lead {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Elevated Login Card */
+    .card {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 28px 22px 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      width: 100%;
+    }
+
+    .badge {
+      position: absolute;
+      top: -13px;
+      right: 20px;
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.35);
+    }
+
+    .ct {
+      font-size: 1.38rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ct i { color: var(--blue); }
+    .mut { color: var(--mut); font-size: 13.5px; }
+
+    .lb {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #334155;
+      margin: 15px 0 6px;
+    }
+
+    .in-wrap { position: relative; }
+
+    .in {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 15.5px;
+      color: var(--ink);
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+
+    textarea.in {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .in:focus {
+      outline: 0;
+      border-color: var(--blue-hi);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    .pw-eye {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: none;
+      color: #64748b;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .er {
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 1.3em;
+      margin: 10px 0 0;
+    }
+
+    .fine {
+      text-align: center;
+      color: var(--mut);
+      font-size: 12px;
+      margin-top: 14px;
+    }
+
+    /* Dashboard Metrics Tiles */
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tile {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(71, 85, 105, 0.6);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .tile.wide { grid-column: 1 / -1; }
+
+    .tile b {
+      display: block;
+      color: var(--amber);
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .tile span {
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .tm {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tm > div {
+      flex: 1;
+      background: var(--navy);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .tm b { font-size: 18px; }
+    .tm span { font-size: 11px; }
+
+    /* Main Content Area */
+    .body {
+      background: var(--bg);
+      padding: 20px 0 calc(36px + env(safe-area-inset-bottom, 0px));
+      flex: 1;
+    }
+
+    .g { display: grid; gap: 16px; }
+    .sp { margin-top: 16px; }
+
+    .w {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .w h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #0f172a;
+    }
+
+    .w h3 i { color: var(--blue); }
+
+    .pg {
+      height: 10px;
+      background: var(--line);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .pg i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #1e40af 0%, #3b82f6 100%);
+      border-radius: 99px;
+    }
+
+    .it {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .tg {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #fef3c7;
+      color: #b45309;
+      white-space: nowrap;
+    }
+
+    .it .fa-check-circle {
+      color: #16a34a;
+      margin-right: 8px;
+    }
+
+    .rw {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+    }
+
+    .rw:last-child { border: 0; }
+    .ok { color: #15803d; }
+    .bad { color: #dc2626; }
+
+    .ic {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #dbeafe;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .ic.am { background: #fef3c7; color: #b45309; }
+
+    .ch {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .ch.y { background: #dcfce7; color: #15803d; }
+    .ch.n { background: #f1f5f9; color: #64748b; }
+    .ch.rd { background: #fee2e2; color: #b91c1c; }
+    .ch.gr { background: #e0e7ff; color: var(--blue); }
+    .ch.am { background: #fef3c7; color: #b45309; }
+
+    .profile-box {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-top: 14px;
+    }
+
+    .avatar, .avatar-placeholder {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 3px solid var(--amber);
+      background: var(--slate);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .avatar { object-fit: cover; }
+
+    .avatar-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #cbd5e1;
+    }
+
+    .cred {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cred > b {
+      color: var(--blue);
+      font-size: 11.5px;
+      text-transform: uppercase;
+    }
+
+    .cred code {
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font: 600 12.5px ui-monospace, monospace;
+    }
+
+    .cred button {
+      border: 0;
+      background: none;
+      color: var(--mut);
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    /* Timing Highlight Card */
+    .timing-active-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .timing-time {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin: 4px 0;
+    }
+
+    .timing-days {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .day-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #fff;
+      color: #1e40af;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Multi-Doc List Items */
+    .doc-item {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .doc-item:last-child { margin-bottom: 0; }
+
+    /* Issue Response Box */
+    .issue-resp {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #eff6ff;
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      font-size: 13px;
+      color: #1e293b;
+    }
+
+    /* Attendance Ring & 3-Day Log */
+    .att-box {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .att-ring {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto;
+    }
+
+    .att-ring svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .att-ring .ar-t {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 12;
+    }
+
+    .att-ring .ar-p {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 12;
+      stroke-linecap: round;
+    }
+
+    .att-ring b {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .att-ring b span {
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--mut);
+    }
+
+    .att-st {
+      flex: 1 1 210px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .att-st > div {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .att-st b {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .att-st span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--mut);
+    }
+
+    .att-3day {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .att-3day h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .att-3day-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+    }
+
+    .att-day-card {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .att-day-card b { font-size: 13.5px; }
+    .att-day-card small { display: block; font-size: 11.5px; color: var(--mut); margin-top: 1px; }
+
+    /* Quick Study Banner inside Dashboard */
+    .study-promo {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .study-promo h4 { font-size: 15px; font-weight: 800; }
+    .study-promo p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+
+    body { overflow-x: clip; }
+
+    /* ===== Student notice bar ===== */
+    .notice-host[hidden], .nm-back[hidden] { display: none !important; }
+
+    .notice-host {
+      position: relative;
+      z-index: 20;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.16);
+    }
+
+    .notice-host::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--amber);
+    }
+
+    .notice-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 9px;
+      padding-bottom: 9px;
+    }
+
+    .notice-label {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--amber);
+      color: #0f172a;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 9px 4px 7px;
+      border-radius: 6px;
+    }
+
+    .notice-label svg { width: 13px; height: 13px; fill: currentColor; }
+
+    .notice-body {
+      flex: 1;
+      min-width: 0;
+      color: #e2e8f0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .notice-body.swap { opacity: 0; transform: translateY(4px); }
+
+    .notice-text {
+      font-size: 13px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .notice-text b { color: #fff; font-weight: 800; margin-right: 4px; }
+
+    .notice-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 2px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .nt-more {
+      background: none;
+      border: 0;
+      padding: 2px 0;
+      min-height: 24px;
+      color: #fbbf24;
+      font: 700 11.5px "Plus Jakarta Sans", system-ui, sans-serif;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .notice-ctrl {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .notice-ctrl[hidden] { display: none; }
+
+    .nt-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nt-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .nt-btn:active { background: rgba(255, 255, 255, 0.16); }
+    .nt-btn:focus-visible, .nt-more:focus-visible, .nm-x:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+    @media (max-width: 360px) { #nt-count { display: none; } }
+
+    .nm-back {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .nm-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 100%;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-lg);
+      animation: nmIn 0.2s ease-out;
+    }
+
+    .nm-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+
+    .nm-x {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #64748b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nm-x svg { width: 18px; height: 18px; fill: currentColor; }
+    .nm-card h2 { font-size: 1.15rem; font-weight: 800; }
+    .nm-date { display: block; font-size: 12px; color: var(--mut); margin-top: 4px; }
+    .nm-msg { white-space: pre-wrap; word-break: break-word; font-size: 14.5px; line-height: 1.6; color: #334155; margin: 12px 0 16px; }
+
+    @keyframes nmIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @media (min-width: 600px) { .nm-back { align-items: center; } }
+    @media (prefers-reduced-motion: reduce) { .notice-body { transition: none; } .nm-card { animation: none; } }
+  </style>
+</head>
+
+<body>
+  <!-- Left-Side Overlay Drawer Backdrop & Panel -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="left-drawer" class="left-drawer" aria-label="App Menu" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-head-brand">
+        <img src="image-112.webp" alt="Skyline" width="30" height="30">
+        <span>Skyline Computers</span>
+      </div>
+      <button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="index.html" class="drawer-link active" id="nav-login-link">
+        <i class="fas fa-user-graduate"></i>
+        <span>Student Login</span>
+      </a>
+      <a href="study.html" class="drawer-link">
+        <i class="fas fa-book-open"></i>
+        <span>Study Material</span>
+      </a>
+
+      <div class="drawer-divider"></div>
+
+      <a href="https://skylinecomputers.netlify.app/" target="_blank" rel="noopener" class="drawer-official-btn">
+        <i class="fas fa-globe"></i>
+        <span>Skyline Official Website</span>
+      </a>
+
+      <a href="https://www.google.com/search?q=Skyline+Computers+Lasjan+Srinagar+reviews" target="_blank" rel="noopener" class="drawer-review-btn">
+        <i class="fas fa-star"></i>
+        <span>Rate on Google</span>
+      </a>
+    </nav>
+
+    <div class="drawer-contact">
+      <div class="drawer-contact-title">Contact Institute</div>
+      <div class="drawer-contact-row">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Ahad Complex, Opp. JK Bank, Lasjan A, Srinagar, J&amp;K - 191101</span>
+      </div>
+      <div class="drawer-contact-row">
+        <i class="fas fa-phone-alt"></i>
+        <span><a href="tel:+919186067685">+91 9186067685</a>, <a href="tel:+919541436578">+91 9541436578</a></span>
+      </div>
+      <div class="drawer-contact-row">
+        <i class="fas fa-envelope"></i>
+        <a href="mailto:skylinecomputer01@gmail.com">skylinecomputer01@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="drawer-foot" id="drawer-logout-wrap" style="display:none">
+      <button id="out2" class="btn x w" type="button">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Sticky App Header with Left Hamburger -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="hamburger-btn" id="mt" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="left-drawer">
+          <i class="fas fa-bars"></i>
+        </button>
+        <a class="brand-link" href="index.html" aria-label="Skyline Student Portal">
+          <img src="image-112.webp" srcset="image-112.webp 112w, image.webp 500w" sizes="38px" alt="Skyline Computers logo" width="38" height="38" decoding="async" fetchpriority="high">
+          <span>
+            <span class="brand-title"><span class="sk">SKYLINE</span> <span class="cm">COMPUTERS</span></span>
+            <span class="brand-sub">Portal &bull; <em>Lasjan, Srinagar</em></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Student notice bar -->
+  <div id="notice-host" class="notice-host" hidden>
+    <section class="notice-bar" role="region" aria-roledescription="carousel" aria-label="Student notices">
+      <div class="wrap notice-inner">
+        <span class="notice-label">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span>Notice</span>
+        </span>
+        <div class="notice-body" id="notice-body" aria-live="off">
+          <div class="notice-text" id="notice-text"><b id="nt-title"></b> <span id="nt-msg"></span></div>
+          <div class="notice-meta">
+            <time id="nt-date"></time>
+            <button type="button" class="nt-more" id="nt-more" hidden>Read more</button>
+          </div>
+        </div>
+        <div class="notice-ctrl" id="nt-ctrl" hidden>
+          <button type="button" class="nt-btn" id="nt-prev" aria-label="Previous notice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+          <span id="nt-count" aria-hidden="true"></span>
+          <button type="button" class="nt-btn" id="nt-next" aria-label="Next notice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main id="app" style="flex:1;display:flex;flex-direction:column"></main>
+
+  <!-- Full notice reader -->
+  <div id="nm" class="nm-back" hidden>
+    <div class="nm-card" role="dialog" aria-modal="true" aria-labelledby="nm-title">
+      <div class="nm-head">
+        <span class="notice-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span>Notice</span></span>
+        <button type="button" class="nm-x" id="nm-close" aria-label="Close notice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      </div>
+      <h2 id="nm-title"></h2>
+      <time class="nm-date" id="nm-date"></time>
+      <div class="nm-msg" id="nm-msg"></div>
+      <button type="button" class="btn b w" id="nm-ok">Close</button>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      const ADMIN_URL = 'https://skyline-admin.netlify.app/';
+      const SB_URL = 'https://vmhzzobzqqtalsyqmpwr.supabase.co';
+      const SB_KEY = 'sb_publishable_5UlqrFat5W4PMVSDvxAKNA_aqcYEs6S';
+
+      function $(s) { return document.querySelector(s); }
+      const app = $('#app');
+      const out2 = $('#out2');
+      const logoutWrap = $('#drawer-logout-wrap');
+      const navLoginLink = $('#nav-login-link');
+      const drawer = $('#left-drawer');
+      const backdrop = $('#drawer-backdrop');
+      const mtBtn = $('#mt');
+      const closeBtn = $('#drawer-close-btn');
+
+      let overlayClose = null;
+      let skipPop = false;
+      let curView = 'login';
+
+      function pushOverlay(closeFn) {
+        overlayClose = closeFn;
+        try { history.pushState({ sk: 'ov' }, ''); } catch (e) { }
+      }
+
+      function dropOverlay(closeFn) {
+        if (overlayClose !== closeFn) return;
+        overlayClose = null;
+        if (history.state && history.state.sk === 'ov') {
+          skipPop = true;
+          history.back();
+        }
+      }
+
+      window.addEventListener('popstate', function () {
+        if (skipPop) { skipPop = false; return; }
+        if (overlayClose) {
+          const f = overlayClose;
+          overlayClose = null;
+          f();
+          return;
+        }
+        if (curView === 'reset') loginView();
+      });
+
+      function goLogin() {
+        if (history.state && history.state.sk === 'rv') history.back();
+        else loginView();
+      }
+
+      function openMenu() {
+        if (drawer.classList.contains('open')) return;
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        mtBtn.setAttribute('aria-expanded', 'true');
+        pushOverlay(closeMenuUI);
+      }
+
+      function closeMenuUI() {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        mtBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function closeMenu() {
+        if (!drawer.classList.contains('open')) return;
+        closeMenuUI();
+        dropOverlay(closeMenuUI);
+      }
+
+      mtBtn.onclick = openMenu;
+      closeBtn.onclick = closeMenu;
+      backdrop.onclick = closeMenu;
+
+      if (typeof supabase === 'undefined' || SB_URL.startsWith('PASTE') || SB_KEY.startsWith('PASTE')) {
+        app.innerHTML = '<div class="body"><div class="wrap"><div class="w"><h3>Setup needed</h3><p>The Supabase library could not load or keys are missing.</p></div></div></div>';
+        throw new Error('Portal not configured');
+      }
+
+      const DOM = '@skylinecomputers.netlify.app';
+
+      const db = supabase.createClient(SB_URL, SB_KEY, {
+        auth: {
+          storage: window.localStorage,
+          storageKey: 'skyline-pwa-student-session',
+          persistSession: true,
+          autoRefreshToken: true
+        }
+      });
+
+      const COURSE_MONTHS = {
+        'ADCA': 12,
+        'DCA': 6,
+        'Tally': 3,
+        'BCC': 3,
+        'Web': 6,
+        'Stenography': 12
+      };
+
+      let MY_COURSE = null;
+      let CURRENT_STUDENT = null;
+
+      function esc(s) {
+        if (!s) return '';
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function money(n) {
+        return '₹' + Number(n || 0).toLocaleString('en-IN');
+      }
+
+      function lines(t) {
+        return (t || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      }
+
+      function mail(v) {
+        return v.includes('@') ? v.trim() : v.trim().toLowerCase().replace(/\s+/g, '') + DOM;
+      }
+
+      function pct(s) {
+        if (!s || !s.total_modules) return 0;
+        return Math.min(100, Math.round((s.completed_modules / s.total_modules) * 10000) / 100);
+      }
+
+      function due(s) {
+        return Math.max(0, (s.fee_total || 0) - (s.fee_paid || 0));
+      }
+
+      function getStartDate(s) {
+        return (s && (s.attendance_start_date || s.join_date)) || null;
+      }
+
+      function getCourseDates(s) {
+        const startDate = getStartDate(s) || 'N/A';
+        let endDate = s.course_end_date;
+
+        if (!endDate && startDate !== 'N/A') {
+          const joinDate = new Date(startDate);
+          if (!isNaN(joinDate.getTime())) {
+            const firstWord = (s.course || '').split(' ')[0];
+            const totalMonths = (MY_COURSE && MY_COURSE.duration_months) || COURSE_MONTHS[firstWord] || 6;
+            const calculatedEnd = new Date(joinDate);
+            calculatedEnd.setMonth(calculatedEnd.getMonth() + totalMonths);
+            endDate = calculatedEnd.toISOString().slice(0, 10);
+          }
+        }
+
+        return {
+          start: startDate,
+          end: endDate || 'N/A'
+        };
+      }
+
+      /* ---------- STUDENT NOTICES ---------- */
+      const notices = (function () {
+        const ROTATE_MS = 9000, POLL_MS = 90000, TICK_MS = 30000, HOLD_MS = 15000;
+        const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        const host = $('#notice-host'), bodyEl = $('#notice-body'), textEl = $('#notice-text');
+        const titleEl = $('#nt-title'), msgEl = $('#nt-msg'), dateEl = $('#nt-date'), moreBtn = $('#nt-more');
+        const ctrl = $('#nt-ctrl'), prevBtn = $('#nt-prev'), nextBtn = $('#nt-next'), countEl = $('#nt-count');
+        const modalEl = $('#nm'), mTitle = $('#nm-title'), mDate = $('#nm-date'), mMsg = $('#nm-msg');
+        const mClose = $('#nm-close'), mOk = $('#nm-ok');
+
+        let items = [], idx = 0, started = false, inflight = false, channel = null;
+        let tickTimer = null, rotTimer = null, rtTimer = null, swapTimer = null;
+        let lastFetch = 0, hover = false, focused = false, holdUntil = 0;
+        let modalOpen = false, lastFocus = null;
+
+        function fmt(iso) {
+          const d = new Date(iso);
+          return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function isLive(n) {
+          if (n.expires_at && new Date(n.expires_at).getTime() <= Date.now()) return false;
+          if (CURRENT_STUDENT) {
+            if (n.target_student_id && n.target_student_id !== CURRENT_STUDENT.id) return false;
+            if (!n.target_student_id && n.target_course && n.target_course !== CURRENT_STUDENT.course) return false;
+          }
+          return true;
+        }
+
+        function apply(n) {
+          titleEl.textContent = n.title || '';
+          msgEl.textContent = n.message || '';
+          dateEl.textContent = fmt(n.published_at);
+          dateEl.setAttribute('datetime', n.published_at || '');
+          ctrl.hidden = items.length < 2;
+          countEl.textContent = (idx + 1) + ' / ' + items.length;
+          moreBtn.hidden = true;
+          requestAnimationFrame(function () {
+            const cur = items[idx];
+            if (!cur || cur.id !== n.id) return;
+            moreBtn.hidden = !(textEl.scrollHeight > textEl.clientHeight + 1 || String(n.message || '').length > 160);
+          });
+        }
+
+        function render(animate) {
+          clearTimeout(swapTimer);
+          if (!items.length) {
+            host.hidden = true;
+            stopRotate();
+            return;
+          }
+          if (idx >= items.length) idx = 0;
+          const n = items[idx];
+          const wasHidden = host.hidden;
+          host.hidden = false;
+          if (animate && !wasHidden && !REDUCED) {
+            bodyEl.classList.add('swap');
+            swapTimer = setTimeout(function () {
+              const cur = items[idx];
+              if (cur) apply(cur);
+              bodyEl.classList.remove('swap');
+            }, 180);
+          } else {
+            bodyEl.classList.remove('swap');
+            apply(n);
+          }
+          startRotate();
+        }
+
+        function go(step, manual) {
+          if (!items.length) return;
+          idx = (idx + step + items.length) % items.length;
+          bodyEl.setAttribute('aria-live', manual ? 'polite' : 'off');
+          render(true);
+        }
+
+        function startRotate() {
+          if (rotTimer) return;
+          if (items.length < 2 || REDUCED) return;
+          rotTimer = setInterval(function () {
+            if (hover || focused || modalOpen || document.hidden || Date.now() < holdUntil) return;
+            go(1, false);
+          }, ROTATE_MS);
+        }
+
+        function stopRotate() {
+          clearInterval(rotTimer);
+          rotTimer = null;
+        }
+
+        async function fetchNotices() {
+          if (inflight || !started) return;
+          if (navigator.onLine === false) return;
+          inflight = true;
+          try {
+            let r = await db.from('student_notices')
+              .select('id,title,message,published_at,expires_at,target_course,target_student_id')
+              .order('published_at', { ascending: false })
+              .limit(25);
+            if (r.error) {
+              r = await db.from('student_notices')
+                .select('id,title,message,published_at,expires_at')
+                .order('published_at', { ascending: false })
+                .limit(25);
+            }
+            if (!started) return;
+            if (r.error) throw r.error;
+            lastFetch = Date.now();
+            const prevId = items[idx] && items[idx].id;
+            items = (r.data || []).filter(isLive);
+            const k = items.findIndex(function (n) { return n.id === prevId; });
+            idx = k > -1 ? k : 0;
+            render(false);
+          } catch (e) {
+          } finally {
+            inflight = false;
+          }
+        }
+
+        function tick() {
+          const before = items.length;
+          items = items.filter(isLive);
+          if (items.length !== before) render(false);
+          if (!document.hidden && Date.now() - lastFetch >= POLL_MS) fetchNotices();
+        }
+
+        function onVis() { if (!document.hidden && Date.now() - lastFetch >= 15000) fetchNotices(); }
+        function onOnline() { fetchNotices(); }
+
+        function subscribe() {
+          try {
+            channel = db.channel('student-notices')
+              .on('postgres_changes', { event: '*', schema: 'public', table: 'student_notices' }, function () {
+                clearTimeout(rtTimer);
+                rtTimer = setTimeout(fetchNotices, 400);
+              })
+              .subscribe();
+          } catch (e) { channel = null; }
+        }
+
+        function openModal() {
+          const n = items[idx];
+          if (!n || modalOpen) return;
+          mTitle.textContent = n.title || '';
+          mDate.textContent = fmt(n.published_at);
+          mMsg.textContent = n.message || '';
+          modalEl.hidden = false;
+          modalOpen = true;
+          document.body.style.overflow = 'hidden';
+          lastFocus = document.activeElement;
+          mClose.focus();
+          pushOverlay(closeModalUI);
+        }
+
+        function closeModalUI() {
+          if (!modalOpen) return;
+          modalEl.hidden = true;
+          modalOpen = false;
+          document.body.style.overflow = '';
+          if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { } }
+        }
+
+        function closeModal() {
+          if (!modalOpen) return;
+          closeModalUI();
+          dropOverlay(closeModalUI);
+        }
+
+        function hold() { holdUntil = Date.now() + HOLD_MS; }
+        host.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+        host.addEventListener('pointerleave', function () { hover = false; });
+        host.addEventListener('pointerdown', hold);
+        host.addEventListener('focusin', function () { focused = true; });
+        host.addEventListener('focusout', function () { focused = false; });
+        prevBtn.onclick = function () { hold(); go(-1, true); };
+        nextBtn.onclick = function () { hold(); go(1, true); };
+        moreBtn.onclick = openModal;
+        mClose.onclick = mOk.onclick = closeModal;
+        modalEl.addEventListener('click', function (e) { if (e.target === modalEl) closeModal(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            if (modalOpen) closeModal();
+            else if (drawer.classList.contains('open')) closeMenu();
+          } else if (e.key === 'Tab' && modalOpen) {
+            const first = mClose, last = mOk;
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        });
+
+        function start() {
+          if (started) { fetchNotices(); return; }
+          started = true;
+          items = [];
+          idx = 0;
+          host.hidden = true;
+          fetchNotices();
+          subscribe();
+          tickTimer = setInterval(tick, TICK_MS);
+          document.addEventListener('visibilitychange', onVis);
+          window.addEventListener('online', onOnline);
+        }
+
+        function stop() {
+          if (!started && host.hidden) return;
+          started = false;
+          clearInterval(tickTimer); tickTimer = null;
+          stopRotate();
+          clearTimeout(rtTimer);
+          clearTimeout(swapTimer);
+          document.removeEventListener('visibilitychange', onVis);
+          window.removeEventListener('online', onOnline);
+          if (channel) {
+            try { db.removeChannel(channel); } catch (e) { }
+            channel = null;
+          }
+          closeModal();
+          items = [];
+          idx = 0;
+          lastFetch = 0;
+          host.hidden = true;
+        }
+
+        return { start: start, stop: stop, refresh: fetchNotices };
+      })();
+
+      db.auth.onAuthStateChange(function (event) {
+        if (event === 'SIGNED_OUT') notices.stop();
+      });
+
+      function chrome(on) {
+        logoutWrap.style.display = on ? 'block' : 'none';
+        if (navLoginLink) {
+          navLoginLink.querySelector('span').textContent = on ? 'Student Dashboard' : 'Student Login';
+        }
+        if (on) notices.start(); else notices.stop();
+      }
+
+      async function logout() {
+        await db.auth.signOut();
+        CURRENT_STUDENT = null;
+        localStorage.removeItem('skyline_student_course');
+        closeMenu();
+        loginView();
+      }
+      out2.onclick = logout;
+
+      function view(h) {
+        app.innerHTML = h;
+        closeMenu();
+        window.scrollTo(0, 0);
+      }
+
+      let tmTimer = null;
+      function elapsed(js) {
+        const st = new Date(String(js).length > 10 ? js : js + 'T00:00:00');
+        const now = new Date();
+        if (isNaN(st.getTime()) || now < st) return { y: 0, m: 0, d: 0 };
+        function addM(n) {
+          const first = new Date(st.getFullYear(), st.getMonth() + n, 1);
+          const dim = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+          return new Date(first.getFullYear(), first.getMonth(), Math.min(st.getDate(), dim), st.getHours(), st.getMinutes());
+        }
+        let tm = (now.getFullYear() - st.getFullYear()) * 12 + (now.getMonth() - st.getMonth());
+        if (addM(tm) > now) tm--;
+        const diff = now - addM(tm);
+        const d = Math.floor(diff / 864e5);
+        return { y: Math.floor(tm / 12), m: tm % 12, d: d };
+      }
+
+      function startClock(js) {
+        clearInterval(tmTimer);
+        function tick() {
+          if (!$('#tm-y')) { clearInterval(tmTimer); return; }
+          const e = elapsed(js);
+          $('#tm-y').textContent = e.y;
+          $('#tm-m').textContent = e.m;
+          $('#tm-d').textContent = e.d;
+        }
+        tick();
+        tmTimer = setInterval(tick, 15000);
+      }
+
+      function copyTxt(btn, t) {
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+          btn.innerHTML = '<i class="fas fa-check"></i>';
+          setTimeout(function () { btn.innerHTML = '<i class="far fa-copy"></i>'; }, 1200);
+        }).catch(function () { prompt('Copy:', t); });
+      }
+
+      function tile(v, l) {
+        return '<div class="tile"><b>' + v + '</b><span>' + l + '</span></div>';
+      }
+
+      async function fnError(err) {
+        try {
+          if (err && err.context && err.context.json) {
+            const j = await err.context.json();
+            if (j && j.error) return j.error;
+          }
+        } catch (x) { }
+        return 'Could not submit your request right now. Please try again later.';
+      }
+
+      /* ---------- ATTENDANCE CALCULATION & CSV DOWNLOAD ---------- */
+      const DOW_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      function ymdOf(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      function todayLocal() { return ymdOf(new Date()); }
+      function fmtDMY(d) {
+        return String(d.getDate()).padStart(2, '0') + '-' + MON3[d.getMonth()] + '-' + d.getFullYear();
+      }
+      function fmtDT(iso) {
+        const d = new Date(iso);
+        return isNaN(d.getTime()) ? '' : d.toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+      }
+      function csvCell(v) {
+        let s = v === null || v === undefined ? '' : String(v);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }
+      function saveCsv(filename, rows) {
+        const csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+        const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+      }
+      async function pagedRows(mk) {
+        let acc = [], from = 0;
+        for (;;) {
+          const r = await mk().range(from, from + 999);
+          if (r.error) throw r.error;
+          acc = acc.concat(r.data || []);
+          if (!r.data || r.data.length < 1000) return acc;
+          from += 1000;
+        }
+      }
+
+      async function downloadAttendance(s, btn) {
+        const msg = $('#att-dl-msg'), label = btn.innerHTML, end = todayLocal();
+        const startYmd = getStartDate(s) || end;
+        msg.style.color = ''; msg.textContent = '';
+        if (end < startYmd) {
+          msg.textContent = 'Your attendance start date (' + startYmd + ') is in the future.';
+          return;
+        }
+        btn.disabled = true; btn.textContent = 'Preparing file...';
+        try {
+          const got = await Promise.all([
+            pagedRows(function () { return db.from('attendance').select('attendance_date,status').eq('student_id', s.id).gte('attendance_date', startYmd).lte('attendance_date', end).order('attendance_date'); }),
+            pagedRows(function () { return db.from('holidays').select('holiday_date,title').gte('holiday_date', startYmd).lte('holiday_date', end).order('holiday_date'); })
+          ]);
+          const statusMap = {}, holMap = {};
+          got[0].forEach(function (r) { statusMap[r.attendance_date] = r.status; });
+          got[1].forEach(function (h) { holMap[h.holiday_date] = h.title || 'Holiday'; });
+
+          const p = startYmd.split('-'), body = [];
+          let P = 0, A = 0, L = 0, H = 0, S = 0, NM = 0, first = null, last = null;
+          for (let i = 0; i < 5000; i++) {
+            const d = new Date(+p[0], +p[1] - 1, +p[2] + i), y = ymdOf(d);
+            if (y > end) break;
+            const rec = statusMap[y];
+            let st;
+            if (rec === 'Present') { st = 'Present'; P++; }
+            else if (rec === 'Absent') { st = 'Absent'; A++; }
+            else if (rec === 'Leave') { st = 'Leave'; L++; }
+            else if (y in holMap) { st = 'Holiday - ' + holMap[y]; H++; }
+            else if (d.getDay() === 0) { st = 'Sunday'; S++; }
+            else { st = 'Not Marked'; NM++; }
+            if (!first) first = d;
+            last = d;
+            body.push([fmtDMY(d), DOW_FULL[d.getDay()], st]);
+          }
+          const t = P + A + L;
+          const isManual = s.status === 'completed' && s.manual_attendance_pct !== null && s.manual_attendance_pct !== undefined && s.manual_attendance_pct !== '';
+          const pctStr = isManual ? (Number(s.manual_attendance_pct) + '% (Manual Override)') : ((t ? Math.round(P / t * 10000) / 100 : 0) + '%');
+
+          const rows = [
+            ['Skyline Computers - Attendance Report'],
+            ['Student Name', s.name],
+            ['Roll ID', s.student_id],
+            ['Course', s.course || ''],
+            ['Period', fmtDMY(first) + ' to ' + fmtDMY(last)],
+            ['Generated On', new Date().toLocaleString('en-IN')],
+            [],
+            ['SUMMARY'],
+            ['Working Days Recorded', t],
+            ['Days Present', P],
+            ['Days Absent', A],
+            ['Days on Leave', L],
+            ['Attendance %', pctStr],
+            ['Holidays', H],
+            ['Sundays', S],
+            ['Not Marked (working days)', NM],
+            [],
+            ['Date', 'Day', 'Status']
+          ].concat(body);
+          saveCsv('Attendance_' + String(s.student_id || 'student').replace(/[^A-Za-z0-9._-]/g, '_') + '_' + startYmd + '_to_' + end + '.csv', rows);
+          msg.style.color = '#15803d';
+          msg.textContent = 'Downloaded: ' + fmtDMY(first) + ' to ' + fmtDMY(last) + '.';
+        } catch (err) {
+          msg.textContent = 'Could not prepare your attendance file right now. Please try again.';
+        }
+        btn.disabled = false; btn.innerHTML = label;
+      }
+
+      function getLast3DaysList() {
+        const days = [];
+        const now = new Date();
+        for (let i = 0; i < 3; i++) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          const ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          const label = i === 0 ? 'Today' : (i === 1 ? 'Yesterday' : d.toLocaleDateString('en-IN', { weekday: 'short' }));
+          const pretty = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+          days.push({ ymd: ymd, label: label, pretty: pretty, isSunday: d.getDay() === 0 });
+        }
+        return days;
+      }
+
+      function attSection(s, a, recentDays) {
+        if (!a) return '';
+        const isManual = s.status === 'completed' && s.manual_attendance_pct !== null && s.manual_attendance_pct !== undefined && s.manual_attendance_pct !== '';
+        const t = +a.total_days || 0, pr = +a.present_days || 0, ab = +a.absent_days || 0, lv = +a.leave_days || 0;
+        const p = isManual ? Math.min(100, Math.max(0, Number(s.manual_attendance_pct))) : (t ? Math.round(pr / t * 10000) / 100 : 0);
+        const C = 2 * Math.PI * 63;
+        const startYmd = getStartDate(s);
+
+        let recentHtml = '';
+        if (recentDays && recentDays.length) {
+          recentHtml = '<div class="att-3day"><h4><i class="fas fa-calendar-day" style="color:var(--blue)"></i>Last 3 Days Attendance</h4><div class="att-3day-grid">' +
+            recentDays.map(function (day) {
+              let badgeCls = 'n', badgeTxt = 'Not Marked';
+              if (day.status === 'Present') { badgeCls = 'y'; badgeTxt = 'Present'; }
+              else if (day.status === 'Absent') { badgeCls = 'rd'; badgeTxt = 'Absent'; }
+              else if (day.status === 'Leave') { badgeCls = 'am'; badgeTxt = 'Leave'; }
+              else if (day.holidayTitle) { badgeCls = 'gr'; badgeTxt = 'Holiday'; }
+              else if (day.isSunday) { badgeCls = 'gr'; badgeTxt = 'Sunday'; }
+
+              const subText = day.holidayTitle ? esc(day.holidayTitle) : esc(day.pretty);
+              return '<div class="att-day-card"><div><b>' + esc(day.label) + '</b><small>' + subText + '</small></div>' +
+                '<span class="ch ' + badgeCls + '">' + esc(badgeTxt) + '</span></div>';
+            }).join('') +
+            '</div></div>';
+        }
+
+        return '<div class="w sp"><h3><i class="fas fa-user-check"></i>Attendance</h3>' +
+          '<p class="mut" style="font-size:12px">' + (startYmd ? 'Tracked from ' + esc(startYmd) + ' (excl. Sundays &amp; holidays).' : 'Maintained excl. Sundays &amp; holidays.') + (isManual ? ' <span class="ch am" style="padding:1px 7px;font-size:10.5px">Final Override</span>' : '') + '</p>' +
+          '<div class="att-box" style="margin-top:16px">' +
+          '<div class="att-ring" role="img" aria-label="Attendance ' + p + ' percent"><svg viewBox="0 0 150 150" aria-hidden="true"><circle class="ar-t" cx="75" cy="75" r="63"></circle>' +
+          '<circle class="ar-p" cx="75" cy="75" r="63" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + (C * (1 - p / 100)).toFixed(2) + '"></circle></svg>' +
+          '<b>' + p + '%<span>Attendance</span></b></div>' +
+          '<div class="att-st"><div><b>' + t + '</b><span>Working days</span></div><div><b class="ok">' + pr + '</b><span>Present</span></div>' +
+          '<div><b class="bad">' + ab + '</b><span>Absent</span></div><div><b>' + lv + '</b><span>Leave</span></div></div></div>' +
+          recentHtml +
+          '<div style="margin-top:16px"><button type="button" id="att-dl" class="btn o w"><i class="fas fa-download"></i>Download Attendance CSV</button><p class="mut" id="att-dl-msg" role="status" style="font-size:12px;margin-top:6px"></p></div>' +
+          (t || isManual ? '' : '<p class="mut" style="margin-top:10px">No attendance recorded yet.</p>') + '</div>';
+      }
+
+      /* ---------- CLASS TIMINGS SECTION ---------- */
+      function timingSection(timings) {
+        const today = todayLocal();
+        const rows = timings || [];
+        const current = rows.find(function (r) { return r.effective_from <= today && (!r.effective_until || r.effective_until >= today); });
+        const upcoming = rows.filter(function (r) { return r.effective_from > today; });
+
+        if (!current && !upcoming.length) {
+          return '<div class="w sp"><h3><i class="fas fa-clock"></i>Class Timings</h3><p class="mut">Your class timing has not been assigned yet.</p></div>';
+        }
+
+        let html = '<div class="w sp"><h3><i class="fas fa-clock"></i>Class Timings</h3>';
+        if (current) {
+          const days = Array.isArray(current.class_days) ? current.class_days : [];
+          html += '<div class="timing-active-box">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+            '<span style="font-size:11px;font-weight:800;text-transform:uppercase;color:#1e40af;letter-spacing:.04em">Current Active Batch</span>' +
+            '<span class="ch y">Active</span></div>' +
+            '<div class="timing-time">' + esc(String(current.start_time || '').slice(0, 5)) + ' – ' + esc(String(current.end_time || '').slice(0, 5)) + '</div>' +
+            '<p class="mut" style="font-size:12.5px">Effective from <b>' + esc(current.effective_from) + '</b>' + (current.effective_until ? ' until <b>' + esc(current.effective_until) + '</b>' : '') + '</p>' +
+            (days.length ? '<div class="timing-days">' + days.map(function (d) { return '<span class="day-pill">' + esc(d) + '</span>'; }).join('') + '</div>' : '') +
+            (current.notes ? '<p style="margin-top:10px;font-size:13px;color:#334155"><i class="fas fa-info-circle" style="color:#1e40af;margin-right:5px"></i>' + esc(current.notes) + '</p>' : '') +
+            '</div>';
+        }
+
+        if (upcoming.length) {
+          html += '<div style="margin-top:12px"><div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:6px">Upcoming Timing Change</div>' +
+            upcoming.map(function (u) {
+              const days = Array.isArray(u.class_days) ? u.class_days.map(function (d) { return d.slice(0, 3); }).join(', ') : '';
+              return '<div class="it" style="flex-direction:column;align-items:flex-start;gap:4px">' +
+                '<div style="display:flex;justify-content:space-between;width:100%"><b>' + esc(String(u.start_time || '').slice(0, 5)) + ' – ' + esc(String(u.end_time || '').slice(0, 5)) + '</b><span class="tg">From ' + esc(u.effective_from) + '</span></div>' +
+                (days ? '<small class="mut">Days: ' + esc(days) + '</small>' : '') +
+                (u.notes ? '<small class="mut">' + esc(u.notes) + '</small>' : '') +
+                '</div>';
+            }).join('') + '</div>';
+        }
+
+        html += '</div>';
+        return html;
+      }
+
+      /* Compact, accessible accordions for the final student dashboard sections */
+      if (!document.getElementById('student-accordion-styles')) {
+        const accordionStyle = document.createElement('style');
+        accordionStyle.id = 'student-accordion-styles';
+        accordionStyle.textContent = '.student-accordion{padding:0!important;overflow:hidden}.student-accordion-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;cursor:pointer;font-weight:800;color:var(--ink,#172033)}.student-accordion-summary::-webkit-details-marker{display:none}.student-accordion-summary span{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.student-accordion-summary span>i{color:var(--blue,#2563eb)}.student-accordion-summary small{font-size:11px;font-weight:700;color:var(--muted,#64748b);background:var(--soft,#f1f5f9);padding:3px 7px;border-radius:20px}.accordion-chevron{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--soft,#eff6ff);color:var(--blue,#2563eb);font-size:15px;transition:transform .2s ease,background .2s ease}.student-accordion[open] .accordion-chevron{transform:rotate(45deg);background:var(--blue,#2563eb);color:#fff}.student-accordion-content{padding:0 18px 18px;border-top:1px solid var(--line,#e2e8f0)}';
+        document.head.appendChild(accordionStyle);
+      }
+
+      /* ---------- STUDENT ISSUES & REPORTS SECTION ---------- */
+      function issuesSection(issuesList) {
+        const items = issuesList || [];
+        return '<details class="w sp student-accordion" id="issues-widget"><summary class="student-accordion-summary"><span><i class="fas fa-headset"></i> Helpdesk &amp; Issue Reports <small>(' + items.length + ' reports)</small></span><i class="fas fa-plus accordion-chevron"></i></summary><div class="student-accordion-content">' +
+          '<p class="mut" style="margin-bottom:12px">Facing an issue with notes, attendance, fees, or portal details? Submit a report directly to the administrator.</p>' +
+          '<form id="issue-form">' +
+          '<label class="lb" style="margin-top:0">Subject / Title *</label>' +
+          '<input class="in" name="title" required maxlength="120" placeholder="e.g. Attendance correction or Certificate query">' +
+          '<label class="lb">Details *</label>' +
+          '<textarea class="in" name="description" required maxlength="1000" placeholder="Describe your issue clearly..."></textarea>' +
+          '<p class="er" id="issue-err" role="alert"></p>' +
+          '<button type="submit" class="btn b w" style="margin-top:6px"><i class="fas fa-paper-plane"></i>Submit Issue</button>' +
+          '</form>' +
+          '<div id="issues-list" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">' +
+          '<h4 style="font-size:13.5px;font-weight:800;color:#334155;margin-bottom:10px">Your Submitted Issues (' + items.length + ')</h4>' +
+          (items.length ? items.map(function (it) {
+            const cls = it.status === 'Resolved' ? 'y' : (it.status === 'In Progress' ? 'gr' : 'am');
+            return '<div class="doc-item">' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">' +
+              '<div><b style="font-size:14.5px">' + esc(it.title) + '</b><br><small class="mut">' + esc(fmtDT(it.created_at)) + '</small></div>' +
+              '<span class="ch ' + cls + '">' + esc(it.status) + '</span></div>' +
+              '<p style="font-size:13.5px;color:#334155;margin-top:6px;white-space:pre-line">' + esc(it.description) + '</p>' +
+              (it.admin_response ? '<div class="issue-resp"><b><i class="fas fa-reply"></i> Admin Response:</b><br>' + esc(it.admin_response) + '</div>' : '') +
+              '</div>';
+          }).join('') : '<p class="mut">No issues reported yet.</p>') +
+          '</div></div></details>';
+      }
+
+      function resetView() {
+        chrome(false);
+        curView = 'reset';
+        try { history.pushState({ sk: 'rv' }, ''); } catch (e) { }
+        view('<section class="hero login-mode"><div class="wrap">' +
+          '<div class="card"><span class="badge">Password Help</span>' +
+          '<h2 class="ct"><i class="fas fa-key"></i>Request Password Reset</h2>' +
+          '<p class="mut" style="margin-top:6px">Enter your Roll ID and desired new password. Your password changes once approved by the administrator.</p>' +
+          '<form id="rf"><label class="lb">Student Roll ID *</label>' +
+          '<input class="in" name="id" required autocomplete="username" autocapitalize="none" placeholder="e.g. SKY202401">' +
+          '<label class="lb">New Password * (at least 8 characters)</label><input class="in" name="pw" type="password" required minlength="8" maxlength="72" autocomplete="new-password">' +
+          '<label class="lb">Confirm New Password *</label><input class="in" name="pw2" type="password" required minlength="8" maxlength="72" autocomplete="new-password">' +
+          '<p class="er" id="err" role="alert"></p><button class="btn b w" style="margin-top:8px"><i class="fas fa-paper-plane"></i>Submit Request</button></form>' +
+          '<p class="fine" style="margin-top:16px"><a href="#" id="bk" style="color:var(--blue);font-weight:700"><i class="fas fa-arrow-left" style="margin-right:4px"></i>Back to Student Login</a></p></div></div></section>');
+
+        $('#bk').onclick = function (e) { e.preventDefault(); goLogin(); };
+        $('#rf').onsubmit = async function (e) {
+          e.preventDefault();
+          const f = new FormData(e.target);
+          const btn = e.target.querySelector('button');
+          const label = btn.innerHTML;
+          const id = f.get('id').trim(), pw = f.get('pw');
+          if (!/^[A-Za-z0-9._\-]{2,64}$/.test(id)) return $('#err').textContent = 'Please enter a valid Roll ID.';
+          if (pw.length < 8) return $('#err').textContent = 'Password must be at least 8 characters.';
+          if (pw !== f.get('pw2')) return $('#err').textContent = 'The two passwords do not match.';
+          $('#err').textContent = '';
+          btn.disabled = true;
+          btn.textContent = 'Submitting...';
+          const res = await db.functions.invoke('request-password-reset', { body: { roll_id: id, new_password: pw } });
+          if (res.error) {
+            btn.disabled = false;
+            btn.innerHTML = label;
+            return $('#err').textContent = await fnError(res.error);
+          }
+          resetDone();
+        };
+      }
+
+      function resetDone() {
+        view('<section class="hero login-mode"><div class="wrap">' +
+          '<div class="card"><span class="badge">Request Sent</span>' +
+          '<h2 class="ct"><i class="fas fa-hourglass-half"></i>Awaiting Approval</h2>' +
+          '<p class="mut" style="margin-top:10px">Your password reset request has been submitted and is now <b>Pending</b> administrator approval.</p>' +
+          '<p class="mut" style="margin-top:8px">Your current password keeps working until approved.</p>' +
+          '<button type="button" id="bk" class="btn b w" style="margin-top:18px"><i class="fas fa-sign-in-alt"></i>Back to Student Login</button></div></div></section>');
+        $('#bk').onclick = goLogin;
+      }
+
+      async function boot() {
+        const sessionResult = await db.auth.getSession();
+        const session = sessionResult.data.session;
+        if (!session) return loginView();
+        const pre = fetchStudent(session.user.id);
+        pre.catch(function () { });
+        const adminResult = await db.from('admins').select('user_id').eq('user_id', session.user.id).maybeSingle();
+        if (adminResult.data) { location.replace(ADMIN_URL); return; }
+        chrome(true);
+        app.innerHTML = '<div class="body"><div class="wrap"><div class="w" role="status" style="text-align:center;padding:36px"><p class="mut">Loading your student dashboard...</p></div></div></div>';
+        studentView(session.user.id, pre);
+      }
+
+      /* ---------- LOGIN VIEW ---------- */
+      function loginView() {
+        chrome(false);
+        curView = 'login';
+        view('<section class="hero login-mode"><div class="wrap">' +
+          '<div class="card"><span class="badge">Student Portal</span>' +
+          '<h2 class="ct"><i class="fas fa-user-graduate"></i>Student Login</h2>' +
+          '<p class="mut" style="margin-top:6px">Use the Roll ID and password given by Skyline Computers.</p>' +
+          '<form id="lf"><label class="lb">Student Roll ID *</label>' +
+          '<input class="in" name="id" required autocomplete="username" autocapitalize="none" placeholder="e.g. SKY202401">' +
+          '<label class="lb">Password *</label>' +
+          '<div class="in-wrap">' +
+          '<input class="in" id="login-pw" name="pw" type="password" required autocomplete="current-password" placeholder="Enter password" style="padding-right:44px">' +
+          '<button type="button" id="toggle-login-pw" class="pw-eye" aria-label="Show password"><i class="far fa-eye"></i></button>' +
+          '</div>' +
+          '<p class="er" id="err" role="alert"></p><button class="btn b w" style="margin-top:8px"><i class="fas fa-sign-in-alt"></i>Access Student Portal</button></form>' +
+          '<div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">' +
+          '<a href="study.html" class="btn o w"><i class="fas fa-book-open" style="color:var(--blue)"></i>Open Student Study Notes</a>' +
+          '</div>' +
+          '<p class="fine"><i class="fas fa-lock"></i> Your details remain completely confidential.</p>' +
+          '<p class="fine" style="margin-top:8px"><a href="#" id="fp" style="color:var(--blue);font-weight:700">Forgot password? Request a password reset</a></p>' +
+          '</div></div></section>');
+
+        const pwInput = $('#login-pw');
+        const pwBtn = $('#toggle-login-pw');
+        if (pwInput && pwBtn) {
+          pwBtn.onclick = function () {
+            const isHidden = pwInput.type === 'password';
+            pwInput.type = isHidden ? 'text' : 'password';
+            pwBtn.innerHTML = '<i class="far ' + (isHidden ? 'fa-eye-slash' : 'fa-eye') + '"></i>';
+          };
+        }
+
+        $('#fp').onclick = function (e) { e.preventDefault(); resetView(); };
+        $('#lf').onsubmit = async function (e) {
+          e.preventDefault();
+          const f = new FormData(e.target);
+          const btn = e.target.querySelector('button[type="submit"], button:not(.pw-eye)');
+          const label = btn.innerHTML;
+          btn.disabled = true;
+          btn.textContent = 'Signing in...';
+          const { error } = await db.auth.signInWithPassword({ email: mail(f.get('id')), password: f.get('pw') });
+          if (error) {
+            btn.disabled = false;
+            btn.innerHTML = label;
+            return $('#err').textContent = 'Invalid login details. Please check and try again.';
+          }
+          boot();
+        };
+      }
+
+      /* ---------- STUDENT DASHBOARD ---------- */
+      const BASE_STUDENT_COLS = 'id,student_id,name,course,course_id,join_date,course_end_date,total_modules,completed_modules,status,fee_total,fee_paid,ext_user,ext_pass,photo_path,card_path,cert_path,topics,completed_topics';
+      const ENHANCED_STUDENT_COLS = BASE_STUDENT_COLS + ',attendance_start_date,completion_date,manual_attendance_pct';
+
+      async function fetchStudent(uid) {
+        let res = await db.from('students').select(ENHANCED_STUDENT_COLS).eq('id', uid).maybeSingle();
+        if (res.error) {
+          res = await db.from('students').select(BASE_STUDENT_COLS).eq('id', uid).maybeSingle();
+        }
+        return res;
+      }
+
+      async function studentView(uid, pre) {
+        const { data: s } = await (pre || fetchStudent(uid));
+        if (!s) return view('<div class="body"><div class="wrap"><div class="w">No student record was found for this login. Please contact Skyline Computers.</div></div></div>');
+
+        CURRENT_STUDENT = s;
+        if (s.course) localStorage.setItem('skyline_student_course', s.course);
+        notices.refresh();
+
+        async function getUrl(p) {
+          if (!p) return null;
+          try {
+            const res = await db.storage.from('docs').createSignedUrl(p, 3600);
+            return res.data ? res.data.signedUrl : null;
+          } catch (e) { return null; }
+        }
+        const safe = function (q) { return Promise.resolve(q).then(function (r) { return r; }, function (e) { return { data: null, error: e }; }); };
+        const none = Promise.resolve({ data: null, error: null });
+
+        const recentDays = getLast3DaysList();
+        const dateYmds = recentDays.map(function (d) { return d.ymd; });
+        const attStartYmd = getStartDate(s);
+        const todayYmd = todayLocal();
+
+        const R = await Promise.all([
+          s.course_id ? safe(db.from('course_topics').select('id,name').eq('course_id', s.course_id).eq('is_active', true).order('position').order('created_at')) : none,
+          s.course_id ? safe(db.from('student_topic_progress').select('topic_id,completed').eq('student_id', s.id).eq('completed', true)) : none,
+          s.course_id ? safe(db.from('courses').select('id,duration_months').eq('id', s.course_id).maybeSingle()) : none,
+          safe(db.from('attendance').select('attendance_date,status').eq('student_id', s.id)),
+          safe(db.from('holidays').select('holiday_date,title')),
+          safe(db.from('student_timings').select('id,start_time,end_time,class_days,effective_from,effective_until,notes').eq('student_id', s.id).order('effective_from', { ascending: false })),
+          safe(db.from('student_certificates').select('id,certificate_name,certificate_id,certificate_path,issue_date').eq('student_id', s.id).order('created_at')),
+          safe(db.from('student_id_cards').select('id,card_label,card_number,issue_date,card_path').eq('student_id', s.id).order('created_at')),
+          safe(db.from('student_issues').select('id,title,description,status,admin_response,created_at').eq('student_id', s.id).order('created_at', { ascending: false })),
+          getUrl(s.photo_path),
+          safe(db.from('student_assignments').select('id,title,description,file_name,file_path,created_at,submitted_by,created_by').eq('student_id', s.id).order('created_at', { ascending: false }))
+        ]);
+
+        let tview = null;
+        if (s.course_id) {
+          MY_COURSE = R[2].data || null;
+          if (!R[0].error && !R[1].error && R[0].data && R[0].data.length) {
+            const dn = {};
+            (R[1].data || []).forEach(function (r) { if (r.completed) dn[r.topic_id] = true; });
+            tview = R[0].data.map(function (t) { return { name: t.name, done: !!dn[t.id] }; });
+            s.total_modules = tview.length;
+            s.completed_modules = tview.filter(function (t) { return t.done; }).length;
+          }
+        }
+
+        const timings = (!R[5].error && R[5].data) ? R[5].data : [];
+        const rawCerts = (!R[6].error && R[6].data && R[6].data.length)
+          ? R[6].data
+          : (s.cert_path ? [{ certificate_name: 'Course Certificate', certificate_id: s.student_id, certificate_path: s.cert_path, issue_date: null }] : []);
+        const rawCards = (!R[7].error && R[7].data && R[7].data.length)
+          ? R[7].data
+          : (s.card_path ? [{ card_label: 'Student ID Card', card_number: s.student_id, card_path: s.card_path, issue_date: null }] : []);
+        const issuesList = (!R[8].error && R[8].data) ? R[8].data : [];
+        const photoUrl = R[9];
+        const assignmentItems = (!R[10].error && R[10].data) ? R[10].data : [];
+
+        const assignmentsHtml = '<details class="w sp student-accordion" id="student-assignments"><summary class="student-accordion-summary"><span><i class="fas fa-folder-open"></i> My Assignments &amp; Projects <small>(' + assignmentItems.length + ')</small></span><i class="fas fa-plus accordion-chevron"></i></summary><div class="student-accordion-content"><p class="mut" style="margin-bottom:14px">This is your personal assignment folder. Upload your completed work here, or find files your instructor has added to your profile. Only you and institute administrators can access these files.</p>' +
+          '<form id="student-assignment-upload" style="padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:16px"><b>Add an assignment to my profile</b><label class="lb">Assignment / project title *</label><input class="in" name="title" required maxlength=120 placeholder="e.g. HTML Website Project"><label class="lb">Short description (optional)</label><textarea class="in" name="description" rows="2" maxlength=500 placeholder="Add a short note about your work"></textarea><label class="lb">Choose file *</label><input class="in" name="file" type="file" required><button class="btn b" type="submit"><i class="fas fa-cloud-upload-alt"></i>Upload to My Profile</button><p id="student-assignment-upload-msg" class="mut" role="status"></p></form>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px"><b>' + assignmentItems.length + ' assignment(s) in your profile</b><button type="button" id="download-all-assignments" class="btn b" ' + (!assignmentItems.length ? 'disabled' : '') + '><i class="fas fa-file-archive"></i>Download All as ZIP</button></div>' +
+          (assignmentItems.length ? assignmentItems.map(function (a) { return '<div class="doc-item"><b>' + esc(a.title || a.file_name || 'Assignment') + '</b>' + (a.description ? '<p class="mut" style="margin:5px 0">' + esc(a.description) + '</p>' : '') + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><small class="mut">' + esc(a.file_name || 'Assignment file') + (a.created_by ? ' · Added by institute admin' : ' · Uploaded by you') + '</small><a class="btn o" style="min-height:38px;font-size:13px" href="#" data-assignment-download="' + esc(a.id) + '"><i class="fas fa-download"></i>Download</a></div></div>'; }).join('') : '<p class="mut">No assignments have been added to your profile yet. You can upload your completed work above, or your instructor can add files for you.</p>') + '<p id="assignment-download-msg" class="mut" role="status" style="margin-top:8px"></p></div></details>';
+
+        // Resolve signed URLs for all certificates and ID cards
+        const [certItems, cardItems] = await Promise.all([
+          Promise.all(rawCerts.map(async function (c) {
+            return Object.assign({}, c, { url: await getUrl(c.certificate_path) });
+          })),
+          Promise.all(rawCards.map(async function (ic) {
+            return Object.assign({}, ic, { url: await getUrl(ic.card_path) });
+          }))
+        ]);
+
+        // Calculate attendance dynamically from attendance_start_date / join_date
+        let att = { total_days: 0, present_days: 0, absent_days: 0, leave_days: 0 };
+        try {
+          const allAtt = (!R[3].error && R[3].data) ? R[3].data : [];
+          const allHol = (!R[4].error && R[4].data) ? R[4].data : [];
+          const statusMap = {}, holMap = {};
+          allAtt.forEach(function (r) { statusMap[r.attendance_date] = r.status; });
+          allHol.forEach(function (h) { holMap[h.holiday_date] = h.title || 'Holiday'; });
+
+          recentDays.forEach(function (d) {
+            d.status = statusMap[d.ymd] || null;
+            d.holidayTitle = holMap[d.ymd] || null;
+          });
+
+          if (attStartYmd && attStartYmd <= todayYmd) {
+            const sp = attStartYmd.split('-');
+            const stDate = new Date(+sp[0], +sp[1] - 1, +sp[2]);
+            for (let i = 0; i < 4000; i++) {
+              const cur = new Date(stDate.getFullYear(), stDate.getMonth(), stDate.getDate() + i);
+              const curYmd = ymdOf(cur);
+              if (curYmd > todayYmd) break;
+              if (cur.getDay() === 0 || (curYmd in holMap)) continue;
+              att.total_days++;
+              const st = statusMap[curYmd];
+              if (st === 'Present') att.present_days++;
+              else if (st === 'Absent') att.absent_days++;
+              else if (st === 'Leave') att.leave_days++;
+            }
+          }
+        } catch (e) { }
+
+        const p = pct(s);
+        const left = Math.max(0, s.total_modules - s.completed_modules);
+        const done = s.completed_modules >= s.total_modules;
+        const d = due(s);
+        const todo = tview ? tview.filter(function (t) { return !t.done; }).map(function (t) { return t.name; }) : lines(s.topics);
+        const fin = tview ? tview.filter(function (t) { return t.done; }).map(function (t) { return t.name; }) : lines(s.completed_topics);
+        const leftHtml = tview
+          ? tview.map(function (t) { return '<label class="it" style="cursor:default;justify-content:flex-start"><input type="checkbox" disabled ' + (t.done ? 'checked' : '') + ' style="width:17px;height:17px;flex:none"><span style="flex:1;' + (t.done ? 'text-decoration:line-through;opacity:.65' : '') + '">' + esc(t.name) + '</span>' + (t.done ? '' : '<span class="tg">Pending</span>') + '</label>'; }).join('')
+          : (todo.length ? todo.map(function (t) { return '<div class="it"><span>' + esc(t) + '</span><span class="tg">Pending</span></div>'; }).join('') : '<p class="ok" style="font-weight:700">All assigned topics are completed.</p>');
+
+        const dates = getCourseDates(s);
+
+        const avatarHtml = photoUrl
+          ? '<img src="' + esc(photoUrl) + '" class="avatar" width="74" height="74" decoding="async" alt="' + esc(s.name) + '">'
+          : '<div class="avatar-placeholder"><i class="fas fa-user"></i></div>';
+
+        const cardsHtml = '<div class="w"><div class="ic"><i class="fas fa-id-card"></i></div><h3 style="margin-bottom:4px">Digital Student ID</h3><p class="mut" style="margin-bottom:14px">Your official identity card(s) from Skyline Computers.</p>' +
+          (cardItems.length ? cardItems.map(function (ic) {
+            return '<div class="doc-item"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b>' + esc(ic.card_label || 'Student ID Card') + '</b>' +
+              (ic.card_number ? '<span class="tg">' + esc(ic.card_number) + '</span>' : '') + '</div>' +
+              (ic.issue_date ? '<p class="mut" style="font-size:12px;margin-bottom:8px">Issued: ' + esc(ic.issue_date) + '</p>' : '') +
+              (ic.url ? '<a class="btn b w" style="min-height:42px;font-size:14px" href="' + esc(ic.url) + '" target="_blank" rel="noopener"><i class="fas fa-download"></i>View / Download ID</a>' : '<span class="ch n"><i class="fas fa-lock"></i> File unavailable</span>') +
+              '</div>';
+          }).join('') : '<span class="ch n"><i class="fas fa-lock"></i> Not available yet</span>') + '</div>';
+
+        const certsHtml = '<div class="w"><div class="ic am"><i class="fas fa-certificate"></i></div><h3 style="margin-bottom:4px">Course Certificates</h3><p class="mut" style="margin-bottom:14px">Certificates issued upon completing modules &amp; fees.</p>' +
+          (certItems.length ? certItems.map(function (c) {
+            return '<div class="doc-item"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b>' + esc(c.certificate_name || 'Course Certificate') + '</b>' +
+              (c.certificate_id ? '<span class="tg">' + esc(c.certificate_id) + '</span>' : '') + '</div>' +
+              (c.issue_date ? '<p class="mut" style="font-size:12px;margin-bottom:8px">Issued: ' + esc(c.issue_date) + '</p>' : '') +
+              (c.url ? '<a class="btn a w" style="min-height:42px;font-size:14px" href="' + esc(c.url) + '" target="_blank" rel="noopener"><i class="fas fa-download"></i>Download Certificate</a>' : '<span class="ch n"><i class="fas fa-lock"></i> File pending upload</span>') +
+              '</div>';
+          }).join('') : '<span class="ch n"><i class="fas fa-lock"></i> Not available yet</span>') + '</div>';
+
+        view('<section class="hero"><div class="wrap"><span class="pill"><i class="fas ' + (s.status === 'completed' ? 'fa-graduation-cap' : 'fa-user-graduate') + '"></i>' + (s.status === 'completed' ? 'Course Completed' : 'Active Student') + '</span>' +
+          '<div class="profile-box">' +
+          avatarHtml +
+          '<div>' +
+          '<h1>' + esc(s.name) + '</h1>' +
+          '<p class="lead">Roll ID <b style="color:#fff">' + esc(s.student_id) + '</b><br>' + esc(s.course || '') + '</p>' +
+          '</div>' +
+          '</div>' +
+          '<div class="tiles">' + tile(p + '%', 'Course progress') + tile(left, 'Modules left') + tile(money(d), 'Fee due') + tile(esc(s.status === 'completed' && s.completion_date ? s.completion_date : dates.end), s.status === 'completed' && s.completion_date ? 'Completed On' : 'Est. End Date') +
+          (attStartYmd ? '<div class="tile wide"><span>Time since admission (' + esc(dates.start) + ')</span><div class="tm">' +
+            '<div><b id="tm-y">0</b><span>Years</span></div><div><b id="tm-m">0</b><span>Months</span></div>' +
+            '<div><b id="tm-d">0</b><span>Days</span></div></div></div>' : '') +
+          '</div></div></section>' +
+          '<section class="body"><div class="wrap">' +
+          '<div class="study-promo" style="margin-bottom:16px"><div><h4><i class="fas fa-book-open" style="color:var(--amber);margin-right:7px"></i>Student Study Notes</h4><p>Download course PDFs, assignments &amp; lab packs.</p></div><a href="study.html" class="btn a" style="min-height:42px;padding:0 15px;font-size:13.5px;white-space:nowrap">Open Notes</a></div>' +
+          ((s.ext_user || s.ext_pass) ? '<div class="cred"><b><i class="fas fa-key"></i> Other site login</b>' +
+            (s.ext_user ? '<span>ID <code>' + esc(s.ext_user) + '</code><button type="button" id="cp-u" aria-label="Copy user ID"><i class="far fa-copy"></i></button></span>' : '') +
+            (s.ext_pass ? '<span>Pass <code id="pw-v">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</code><button type="button" id="pw-t" aria-label="Show password"><i class="far fa-eye"></i></button><button type="button" id="cp-p" aria-label="Copy password"><i class="far fa-copy"></i></button></span>' : '') +
+            '</div>' : '') +
+          '<div class="w"><h3><i class="fas fa-chart-line"></i>Overall Course Progress</h3><div class="rw" style="border:0;padding:0"><span>' + s.completed_modules + ' of ' + s.total_modules + ' modules completed</span><b>' + p + '%</b></div><div class="pg"><i style="width:' + p + '%"></i></div><span class="ch ' + (done ? 'y' : 'gr') + '">' + (done ? 'Course completed' : 'In progress') + '</span></div>' +
+          timingSection(timings) +
+          attSection(s, att, recentDays) +
+          '<div class="g sp"><div class="w"><h3><i class="fas fa-book-open"></i>Course Syllabus &amp; Topics</h3>' + leftHtml + '</div>' +
+          '<div class="w"><h3><i class="fas fa-check-circle"></i>Completed Modules</h3>' + (fin.length ? fin.map(function (t) { return '<div class="it"><span><i class="fas fa-check-circle"></i>' + esc(t) + '</span></div>'; }).join('') : '<p class="mut">No topics completed yet.</p>') + '</div></div>' +
+          '<div class="g sp">' + cardsHtml + certsHtml +
+          '<div class="w"><div class="ic"><i class="fas fa-wallet"></i></div><h3 style="margin-bottom:4px">Fee Summary</h3><div class="rw"><span>Total fee</span><b>' + money(s.fee_total) + '</b></div><div class="rw"><span>Paid</span><b class="ok">' + money(s.fee_paid) + '</b></div><div class="rw"><span>Balance</span><b class="' + (d ? 'bad' : 'ok') + '">' + money(d) + '</b></div></div></div>' +
+          assignmentsHtml +
+          issuesSection(issuesList) +
+          '</div></section>');
+
+        async function downloadAssignmentZip(items, onlyId) {
+          const msg = $('#assignment-download-msg'), btn = $('#download-all-assignments');
+          if (!window.JSZip) { if (msg) msg.textContent = 'ZIP library could not load. Refresh and try again.'; return; }
+          if (btn) { btn.disabled = true; btn.textContent = 'Preparing ZIP...'; }
+          if (msg) msg.textContent = 'Preparing your download...';
+          try {
+            const selected = onlyId ? items.filter(function (x) { return x.id === onlyId; }) : items;
+            if (onlyId) {
+              const one = selected[0]; if (!one) throw new Error('Assignment not found.');
+              const signedOne = await db.storage.from('docs').createSignedUrl(one.file_path, 300);
+              if (signedOne.error || !signedOne.data || !signedOne.data.signedUrl) throw new Error('Could not access this assignment.');
+              const direct = document.createElement('a'); direct.href = signedOne.data.signedUrl; direct.download = one.file_name || 'Assignment'; direct.target = '_blank'; document.body.appendChild(direct); direct.click(); direct.remove();
+              if (msg) msg.textContent = 'Your download has started.';
+              return;
+            }
+            const zip = new JSZip();
+            for (let i = 0; i < selected.length; i++) {
+              const item = selected[i], signed = await db.storage.from('docs').createSignedUrl(item.file_path, 300);
+              if (signed.error || !signed.data || !signed.data.signedUrl) throw new Error('Could not access ' + (item.file_name || 'a file') + '.');
+              const response = await fetch(signed.data.signedUrl);
+              if (!response.ok) throw new Error('Could not download ' + (item.file_name || 'a file') + '.');
+              const folder = zip.folder((item.title || 'Assignments').replace(/[\\/:*?"<>|]/g, '_'));
+              folder.file(item.file_name || ('file-' + (i + 1)), await response.blob());
+            }
+            const blob = await zip.generateAsync({ type: 'blob' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+            a.href = url; a.download = onlyId ? 'Assignment_Project.zip' : 'Skyline_Assignments_and_Projects.zip';
+            document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+            if (msg) msg.textContent = 'Your ZIP download is ready.';
+          } catch (err) { if (msg) msg.textContent = err.message || 'Could not prepare the ZIP.'; }
+          finally { if (btn) { btn.disabled = !items.length; btn.innerHTML = '<i class="fas fa-file-archive"></i>Download All as ZIP'; } }
+        }
+        if ($('#download-all-assignments')) $('#download-all-assignments').onclick = function () { downloadAssignmentZip(assignmentItems); };
+        if ($('#student-assignments')) $('#student-assignments').onclick = function (e) {
+          const link = e.target.closest('[data-assignment-download]');
+          if (link) { e.preventDefault(); downloadAssignmentZip(assignmentItems, link.dataset.assignmentDownload); }
+        };
+        const shareForm = $('#student-assignment-upload');
+        if (shareForm) shareForm.onsubmit = async function (e) {
+          e.preventDefault();
+          const form = e.target, data = new FormData(form), file = form.elements.file.files[0];
+          const msg = $('#student-assignment-upload-msg'), submit = form.querySelector('button[type=submit]');
+          if (!file) { msg.textContent = 'Choose a file first.'; return; }
+          submit.disabled = true; submit.textContent = 'Uploading...'; msg.textContent = '';
+          let path = null;
+          try {
+            const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+            path = 'assignments/student-' + s.id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 9) + '-' + safeName;
+            const uploaded = await db.storage.from('docs').upload(path, file, { upsert: false });
+            if (uploaded.error) throw uploaded.error;
+            const saved = await db.from('student_assignments').insert({
+              title: data.get('title').trim(), description: (data.get('description') || '').trim() || null,
+              course_id: null, student_id: s.id, submitted_by: s.id,
+              file_name: file.name, file_path: path, created_by: null
+            });
+            if (saved.error) throw saved.error;
+            msg.textContent = 'Your assignment has been added to your profile.';
+            await studentView(s.id, true);
+          } catch (err) {
+            if (path) await db.storage.from('docs').remove([path]);
+            msg.textContent = 'Upload failed: ' + (err.message || err);
+            submit.disabled = false; submit.innerHTML = '<i class="fas fa-cloud-upload-alt"></i>Upload &amp; Share';
+          }
+        };
+
+        if (attStartYmd) startClock(attStartYmd);
+        if ($('#att-dl')) $('#att-dl').onclick = function () { downloadAttendance(s, this); };
+        if (s.ext_user) $('#cp-u').onclick = function () { copyTxt(this, s.ext_user); };
+        if (s.ext_pass) {
+          let shown = false;
+          $('#pw-t').onclick = function () {
+            shown = !shown;
+            $('#pw-v').textContent = shown ? s.ext_pass : '••••••••';
+            this.innerHTML = '<i class="far ' + (shown ? 'fa-eye-slash' : 'fa-eye') + '"></i>';
+          };
+          $('#cp-p').onclick = function () { copyTxt(this, s.ext_pass); };
+        }
+
+        if ($('#issue-form')) {
+          $('#issue-form').onsubmit = async function (e) {
+            e.preventDefault();
+            const f = new FormData(e.target);
+            const btn = e.target.querySelector('button[type="submit"]');
+            const errEl = $('#issue-err');
+            const title = (f.get('title') || '').trim();
+            const description = (f.get('description') || '').trim();
+            errEl.style.color = '';
+            errEl.textContent = '';
+            if (!title || !description) {
+              errEl.textContent = 'Please enter both a subject and details.';
+              return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+            const ins = await db.from('student_issues').insert({
+              student_id: s.id,
+              title: title,
+              description: description,
+              status: 'Pending'
+            });
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i>Submit Issue';
+            if (ins.error) {
+              errEl.textContent = 'Could not submit issue: ' + ins.error.message;
+              return;
+            }
+            await studentView(uid);
+          };
+        }
+      }
+
+      boot();
+    });
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+
+</html>

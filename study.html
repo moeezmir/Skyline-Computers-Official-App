@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+  <title>Study Notes &amp; Assignments | Skyline Computers Srinagar</title>
+  <meta name="theme-color" content="#0b1120">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fontawesome/6.4.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.min.css">
+  <style>
+    :root {
+      --bar: #0b1120;
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --blue: #1e40af;
+      --amber: #f59e0b;
+      --bg: #f1f5f9;
+      --line: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, .05);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, .08), 0 2px 6px -1px rgba(15, 23, 42, .04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #0f172a;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .app-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+      width: 100%;
+    }
+
+    /* Native App Top Bar with Left Hamburger */
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
+      padding-top: env(safe-area-inset-top, 0px);
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 14px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .hamburger-btn:active {
+      transform: scale(0.94);
+      background: #e2e8f0;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-link img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+
+    .brand-title .sk { color: #dc2626; }
+    .brand-title .cm { color: #0284c7; }
+
+    .brand-sub {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .brand-sub em {
+      font-style: normal;
+      color: #d97706;
+    }
+
+    .header-action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .header-action-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* Left-Side Half-Screen Overlay Drawer (Clean Editorial Styling) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.42);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .left-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+      width: 72%;
+      max-width: 280px;
+      min-width: 240px;
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+      transform: translateX(-100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .left-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .drawer-head-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .drawer-head-brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .drawer-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #64748b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .drawer-nav {
+      padding: 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      background: transparent;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .drawer-link:hover {
+      background: #f8fafc;
+    }
+
+    .drawer-link i {
+      width: 18px;
+      text-align: center;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .drawer-link.active {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .drawer-link.active i {
+      color: #1e40af;
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 8px 4px;
+    }
+
+    /* Clean Secondary Action Buttons in Drawer */
+    .drawer-official-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #0f172a;
+    }
+
+    .drawer-official-btn:active {
+      opacity: 0.92;
+    }
+
+    .drawer-review-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .drawer-review-btn i {
+      color: #d97706;
+    }
+
+    .drawer-review-btn:active {
+      background: #f8fafc;
+    }
+
+    /* Institute Contact Info at Bottom of Drawer */
+    .drawer-contact {
+      margin-top: auto;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #475569;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .drawer-contact-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 1px;
+    }
+
+    .drawer-contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: #334155;
+    }
+
+    .drawer-contact-row i {
+      width: 13px;
+      text-align: center;
+      margin-top: 3px;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    .drawer-contact-row a {
+      color: #1e40af;
+      font-weight: 500;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .drawer-foot {
+      padding: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Clean Academic Study Header (Matches Main Skyline Site) */
+    .notes-hero {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 20px 0 18px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .search-box {
+      position: relative;
+      margin-top: 14px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px 0 38px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .search-box input::placeholder { color: #94a3b8; }
+    .search-box input:focus {
+      border-color: #1e40af;
+      background: #ffffff;
+    }
+
+    /* Clean Horizontal Filter Tabs */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 12px 0 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .f-pill {
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .f-pill.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Clean Document Row Cards */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .note-card.highlighted {
+      border-left: 3px solid #1e40af;
+      background: #ffffff;
+    }
+
+    .note-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .note-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: #1e40af;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .note-info {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .note-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #0f172a;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .note-desc {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .note-meta {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    .rec-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .note-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      min-height: 36px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #ffffff !important;
+      background: #1e40af;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .note-dl-btn:hover {
+      background: #17338f;
+    }
+
+    .note-dl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .card-mobile {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Left-Side Overlay Drawer Backdrop & Panel -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="left-drawer" class="left-drawer" aria-label="App Menu" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-head-brand">
+        <img src="image-112.webp" alt="Skyline" width="30" height="30">
+        <span>Skyline Computers</span>
+      </div>
+      <button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="index.html" class="drawer-link">
+        <i class="fa-solid fa-user-graduate"></i>
+        <span>Student Login</span>
+      </a>
+      <a href="study.html" class="drawer-link active">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Study Material</span>
+      </a>
+
+      <div class="drawer-divider"></div>
+
+      <!-- Simple Button to Skyline Official Website -->
+      <a href="https://skylinecomputers.netlify.app/" target="_blank" rel="noopener" class="drawer-official-btn">
+        <i class="fa-solid fa-globe"></i>
+        <span>Skyline Official Website</span>
+      </a>
+
+      <!-- Google Review Button (Replace href with your direct g.page review URL if desired) -->
+      <a href="https://www.google.com/search?q=Skyline+Computers+Lasjan+Srinagar+reviews" target="_blank" rel="noopener" class="drawer-review-btn">
+        <i class="fa-solid fa-star"></i>
+        <span>Rate on Google</span>
+      </a>
+    </nav>
+
+    <!-- Institute Address, Email & Phone at Bottom of Hamburger -->
+    <div class="drawer-contact">
+      <div class="drawer-contact-title">Contact Institute</div>
+      <div class="drawer-contact-row">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Ahad Complex, Opp. JK Bank, Lasjan A, Srinagar, J&amp;K - 191101</span>
+      </div>
+      <div class="drawer-contact-row">
+        <i class="fa-solid fa-phone"></i>
+        <span><a href="tel:+919186067685">+91 9186067685</a>, <a href="tel:+919541436578">+91 9541436578</a></span>
+      </div>
+      <div class="drawer-contact-row">
+        <i class="fa-solid fa-envelope"></i>
+        <a href="mailto:skylinecomputer01@gmail.com">skylinecomputer01@gmail.com</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky App Header with Left Hamburger & Direct Back-to-Login Pill -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="left-drawer" class="hamburger-btn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="brand-link" href="index.html" aria-label="Back to Student Login">
+          <img src="image-112.webp" srcset="image-112.webp 112w, image.webp 500w" sizes="38px" alt="Skyline Computers logo" width="38" height="38" decoding="async">
+          <span>
+            <span class="brand-title"><span class="sk">SKYLINE</span> <span class="cm">COMPUTERS</span></span>
+            <span class="brand-sub">Study Notes &bull; <em>Srinagar</em></span>
+          </span>
+        </a>
+      </div>
+
+      <a href="index.html" id="back-portal-pill" class="header-action-pill">
+        <i class="fa-solid fa-arrow-left"></i> Login
+      </a>
+    </div>
+  </header>
+
+  <!-- Clean Academic Study Header -->
+  <section class="notes-hero">
+    <div class="app-wrap">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Student Resources</span>
+        <span id="enrolled-pill" class="hidden text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded border border-slate-200"></span>
+      </div>
+      <h1 class="font-heading text-xl font-extrabold mt-1 text-slate-900">Course Notes &amp; Assignments</h1>
+      <p class="text-xs text-slate-500 mt-0.5">Download syllabus PDFs, lab practice sheets, and study packs.</p>
+
+      <!-- Search -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="note-search" placeholder="Filter by subject (e.g. Word, Excel, Tally, Java)..." aria-label="Search study notes">
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="filter-bar" id="filter-bar">
+        <button type="button" class="f-pill active" data-cat="all">All Notes (13)</button>
+        <button type="button" class="f-pill hidden" id="rec-tab" data-cat="recommended">Enrolled Course</button>
+        <button type="button" class="f-pill" data-cat="office">MS Office &amp; Basics</button>
+        <button type="button" class="f-pill" data-cat="accounting">Tally &amp; Accounting</button>
+        <button type="button" class="f-pill" data-cat="coding">Programming &amp; Web</button>
+        <button type="button" class="f-pill" data-cat="steno">Stenography</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: Special Student Notes (Downloadable PDFs) -->
+  <section id="courses" class="py-6">
+    <div class="app-wrap">
+      <div class="flex items-center justify-between mb-3.5">
+        <h2 class="font-heading text-sm font-extrabold text-slate-800 uppercase tracking-wider">Course PDF Notes</h2>
+        <span id="notes-count" class="text-xs font-bold text-slate-500">Showing 13 PDFs</span>
+      </div>
+
+      <div id="notes-grid" class="grid grid-cols-1 gap-3"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Assignments & Practice Sheets -->
+  <section id="assignments" class="py-6 border-t border-slate-200">
+    <div class="app-wrap">
+      <span class="text-[11px] font-extrabold text-blue-800 uppercase tracking-widest">Practical Lab Work</span>
+      <h2 class="font-heading text-xl font-extrabold text-slate-900 mt-0.5 mb-4">Assignments &amp; Practice Sheets</h2>
+
+      <div class="grid grid-cols-1 gap-3.5">
+        <!-- MS Paint Assignments -->
+        <div class="card-mobile">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 text-blue-800 border border-slate-200 flex items-center justify-center font-bold text-base flex-shrink-0">
+                <i class="fa-solid fa-palette"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-slate-900 text-sm">MS Paint Assignments</h3>
+                <p class="text-xs text-slate-500">Drawing &amp; creative practice (1–4)</p>
+              </div>
+            </div>
+            <a href="https://skylinecomputers.netlify.app/assignments/mspaint/mspaint.zip" download class="note-dl-btn">
+              <i class="fa-solid fa-file-zipper"></i> ZIP
+            </a>
+          </div>
+          <details class="mt-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+            <summary class="cursor-pointer font-bold text-slate-700 p-3 flex items-center justify-between">
+              <span>Individual Sheets (1–4)</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="p-2.5 border-t border-slate-200 space-y-1.5">
+              <a href="https://skylinecomputers.netlify.app/assignments/mspaint/assignment%201.jpg" download class="flex justify-between py-2 px-3 bg-white rounded-lg border border-slate-200 font-semibold"><span>Assignment 1</span> <i class="fa-solid fa-download text-blue-700"></i></a>
+              <a href="https://skylinecomputers.netlify.app/assignments/mspaint/assignment%202.png" download class="flex justify-between py-2 px-3 bg-white rounded-lg border border-slate-200 font-semibold"><span>Assignment 2</span> <i class="fa-solid fa-download text-blue-700"></i></a>
+              <a href="https://skylinecomputers.netlify.app/assignments/mspaint/assignment%203.png" download class="flex justify-between py-2 px-3 bg-white rounded-lg border border-slate-200 font-semibold"><span>Assignment 3</span> <i class="fa-solid fa-download text-blue-700"></i></a>
+              <a href="https://skylinecomputers.netlify.app/assignments/mspaint/assignment%204.png" download class="flex justify-between py-2 px-3 bg-white rounded-lg border border-slate-200 font-semibold"><span>Assignment 4</span> <i class="fa-solid fa-download text-blue-700"></i></a>
+            </div>
+          </details>
+        </div>
+
+        <!-- Notepad Assignments -->
+        <div class="card-mobile">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 text-blue-800 border border-slate-200 flex items-center justify-center font-bold text-base flex-shrink-0">
+                <i class="fa-solid fa-file-lines"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-slate-900 text-sm">Notepad Assignments</h3>
+                <p class="text-xs text-slate-500">Typing &amp; text formatting (1–3)</p>
+              </div>
+            </div>
+            <a href="https://skylinecomputers.netlify.app/assignments/Notepad/notepad.zip" download class="note-dl-btn">
+              <i class="fa-solid fa-file-zipper"></i> ZIP
+            </a>
+          </div>
+          <details class="mt-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+            <summary class="cursor-pointer font-bold text-slate-700 p-3 flex items-center justify-between">
+              <span>Individual Sheets (1–3)</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="p-2.5 border-t border-slate-200 space-y-1.5">
+              <a href="https://skylinecomputers.netlify.app/assignments/notepad/notepad%20assignment%201.pdf" download class="flex justify-between py-2 px-3 bg-white rounded-lg border border-slate-200 font-semibold"><span>Assignment 1</span> <i class="fa-solid fa-download text-blue-700"></i></a>
+              <a href="https://skylinecomputers.netlify.app/assignments/notepad/notepad%20assignment%202.pdf" download class="flex justify-between py-2 px-3 bg-white rounded-lg border border-slate-200 font-semibold"><span>Assignment 2</span> <i class="fa-solid fa-download text-blue-700"></i></a>
+              <a href="https://skylinecomputers.netlify.app/assignments/notepad/notepad%20assignment%203.pdf" download class="flex justify-between py-2 px-3 bg-white rounded-lg border border-slate-200 font-semibold"><span>Assignment 3</span> <i class="fa-solid fa-download text-blue-700"></i></a>
+            </div>
+          </details>
+        </div>
+
+        <!-- MS Word Assignments -->
+        <div class="card-mobile">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 text-blue-800 border border-slate-200 flex items-center justify-center font-bold text-base flex-shrink-0">
+                <i class="fa-solid fa-file-word"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-slate-900 text-sm">MS Word Assignments</h3>
+                <p class="text-xs text-slate-500">Document formatting (1–33)</p>
+              </div>
+            </div>
+            <a href="https://skylinecomputers.netlify.app/assignments/word/word.zip" download class="note-dl-btn">
+              <i class="fa-solid fa-file-zipper"></i> All ZIP
+            </a>
+          </div>
+          <details class="mt-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+            <summary class="cursor-pointer font-bold text-slate-700 p-3 flex items-center justify-between">
+              <span>Browse Sheets (1–33)</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div id="word-list" class="p-2.5 border-t border-slate-200 max-h-52 overflow-y-auto space-y-1.5"></div>
+          </details>
+        </div>
+
+        <!-- MS Excel Assignments -->
+        <div class="card-mobile">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 text-blue-800 border border-slate-200 flex items-center justify-center font-bold text-base flex-shrink-0">
+                <i class="fa-solid fa-file-excel"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-slate-900 text-sm">MS Excel Assignments</h3>
+                <p class="text-xs text-slate-500">Formulas &amp; spreadsheets (1–25)</p>
+              </div>
+            </div>
+            <a href="https://skylinecomputers.netlify.app/assignments/excel/excel.zip" download class="note-dl-btn">
+              <i class="fa-solid fa-file-zipper"></i> All ZIP
+            </a>
+          </div>
+          <details class="mt-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+            <summary class="cursor-pointer font-bold text-slate-700 p-3 flex items-center justify-between">
+              <span>Browse Sheets (1–25)</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div id="excel-list" class="p-2.5 border-t border-slate-200 max-h-52 overflow-y-auto space-y-1.5"></div>
+          </details>
+        </div>
+
+        <!-- HTML Assignments -->
+        <div class="card-mobile">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 text-blue-800 border border-slate-200 flex items-center justify-center font-bold text-base flex-shrink-0">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-slate-900 text-sm">HTML Assignments</h3>
+                <p class="text-xs text-slate-500">Web development basics (1–3)</p>
+              </div>
+            </div>
+            <a href="https://skylinecomputers.netlify.app/assignments/web%20development/Html.zip" download class="note-dl-btn">
+              <i class="fa-solid fa-file-zipper"></i> ZIP
+            </a>
+          </div>
+          <details class="mt-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+            <summary class="cursor-pointer font-bold text-slate-700 p-3 flex items-center justify-between">
+              <span>Individual Sheets (1–3)</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </summary>
+            <div class="p-2.5 border-t border-slate-200 space-y-1.5">
+              <a href="https://skylinecomputers.netlify.app/assignments/web%20development/Html%20Assignment%201.pdf" download class="flex justify-between py-2 px-3 bg-white rounded-lg border border-slate-200 font-semibold"><span>Assignment 1</span> <i class="fa-solid fa-download text-blue-700"></i></a>
+              <a href="https://skylinecomputers.netlify.app/assignments/web%20development/Html%20Assignment%202.pdf" download class="flex justify-between py-2 px-3 bg-white rounded-lg border border-slate-200 font-semibold"><span>Assignment 2</span> <i class="fa-solid fa-download text-blue-700"></i></a>
+              <a href="https://skylinecomputers.netlify.app/assignments/web%20development/Html%20Assignment%203.pdf" download class="flex justify-between py-2 px-3 bg-white rounded-lg border border-slate-200 font-semibold"><span>Assignment 3</span> <i class="fa-solid fa-download text-blue-700"></i></a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Media Packs -->
+  <section id="assets" class="py-6 border-t border-slate-200">
+    <div class="app-wrap">
+      <span class="text-[11px] font-extrabold text-blue-800 uppercase tracking-widest">Lab Practice Files</span>
+      <h2 class="font-heading text-xl font-extrabold text-slate-900 mt-0.5 mb-4">Media Packs</h2>
+
+      <div class="grid grid-cols-1 gap-3.5">
+        <div class="note-card">
+          <div class="note-left">
+            <div class="note-icon bg-slate-100 text-blue-800 border border-slate-200"><i class="fa-solid fa-images"></i></div>
+            <div class="note-info">
+              <div class="note-title">Pictures Pack</div>
+              <div class="note-desc">Design &amp; office assets &bull; 481 MB</div>
+            </div>
+          </div>
+          <a href="https://skylinecomputers.netlify.app/assets/Photos.zip" download class="note-dl-btn" style="background:#0f172a">
+            <i class="fa-solid fa-download"></i> ZIP
+          </a>
+        </div>
+
+        <div class="note-card">
+          <div class="note-left">
+            <div class="note-icon bg-slate-100 text-blue-800 border border-slate-200"><i class="fa-solid fa-file-audio"></i></div>
+            <div class="note-info">
+              <div class="note-title">Audios Pack</div>
+              <div class="note-desc">Shorthand &amp; typing audio &bull; 127 MB</div>
+            </div>
+          </div>
+          <a href="https://skylinecomputers.netlify.app/assets/Audio.zip" download class="note-dl-btn" style="background:#0f172a">
+            <i class="fa-solid fa-download"></i> ZIP
+          </a>
+        </div>
+
+        <div class="note-card">
+          <div class="note-left">
+            <div class="note-icon bg-slate-100 text-blue-800 border border-slate-200"><i class="fa-solid fa-file-video"></i></div>
+            <div class="note-info">
+              <div class="note-title">Videos Pack</div>
+              <div class="note-desc">Lab demo sessions &bull; 48.0 MB</div>
+            </div>
+          </div>
+          <a href="https://skylinecomputers.netlify.app/assets/Videos.zip" download class="note-dl-btn" style="background:#0f172a">
+            <i class="fa-solid fa-download"></i> ZIP
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Lab Softwares -->
+  <section id="softwares" class="py-6 border-t border-slate-200">
+    <div class="app-wrap">
+      <span class="text-[11px] font-extrabold text-blue-800 uppercase tracking-widest">Lab Utilities</span>
+      <h2 class="font-heading text-xl font-extrabold text-slate-900 mt-0.5 mb-4">Tools &amp; Software</h2>
+
+      <div class="grid grid-cols-1 gap-3.5">
+        <div class="note-card">
+          <div class="note-info">
+            <div class="note-title">Microsoft Office 2010</div>
+            <div class="note-desc">ISO setup for office practice</div>
+          </div>
+          <a href="https://skylinesoftwares.netlify.app/software/office10.iso" target="_blank" rel="noopener" class="note-dl-btn" style="background:#334155">
+            <i class="fa-solid fa-download"></i> Get
+          </a>
+        </div>
+
+        <div class="note-card">
+          <div class="note-info">
+            <div class="note-title">Typing Master 10</div>
+            <div class="note-desc">Typing speed &amp; accuracy practice</div>
+          </div>
+          <a href="https://skylinesoftwares.netlify.app/software/typing%20master%2010.zip" target="_blank" rel="noopener" class="note-dl-btn" style="background:#334155">
+            <i class="fa-solid fa-download"></i> Get
+          </a>
+        </div>
+
+        <div class="note-card">
+          <div class="note-info">
+            <div class="note-title">Tally Prime Setup</div>
+            <div class="note-desc">Full accounting package installer</div>
+          </div>
+          <a href="https://skylinesoftwares.netlify.app/software/TallyPrime.exe" target="_blank" rel="noopener" class="note-dl-btn" style="background:#334155">
+            <i class="fa-solid fa-download"></i> Get
+          </a>
+        </div>
+
+        <div class="note-card">
+          <div class="note-info">
+            <div class="note-title">Windows &amp; Office KMS</div>
+            <div class="note-desc">Lab system activation script</div>
+          </div>
+          <a href="https://thesoftwaresite.netlify.app/Software/KMS.bat" target="_blank" rel="noopener" class="note-dl-btn" style="background:#334155">
+            <i class="fa-solid fa-download"></i> Get
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal App Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 mt-6">
+    <div class="app-wrap text-center space-y-1.5">
+      <p class="font-bold text-slate-200">Skyline Computers &bull; Lasjan, Srinagar</p>
+      <p>Need help? WhatsApp: <a href="https://wa.me/919186067685" target="_blank" rel="noopener" class="text-emerald-400 font-bold underline">+91 9186067685</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const BASE_URL = 'https://skylinecomputers.netlify.app/';
+
+      // Left-Side Half-Screen Overlay Drawer Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const closeBtn = document.getElementById('drawer-close-btn');
+      const drawer = document.getElementById('left-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+
+      function openMenu() {
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        menuBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeMenu() {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (menuBtn) menuBtn.addEventListener('click', openMenu);
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      if (backdrop) backdrop.addEventListener('click', closeMenu);
+
+      // Populate MS Word (1-33) and MS Excel (1-25)
+      const wordList = document.getElementById('word-list');
+      if (wordList) {
+        let wHtml = '';
+        for (let i = 1; i <= 33; i++) {
+          wHtml += `<a href="${BASE_URL}assignments/word/assignment%20${i}.pdf" download class="flex justify-between py-2 px-3 bg-white rounded-lg border border-slate-200 font-semibold text-slate-700"><span>Assignment ${i}</span> <i class="fa-solid fa-download text-blue-700"></i></a>`;
+        }
+        wordList.innerHTML = wHtml;
+      }
+
+      const excelList = document.getElementById('excel-list');
+      if (excelList) {
+        let eHtml = '';
+        for (let i = 1; i <= 25; i++) {
+          eHtml += `<a href="${BASE_URL}assignments/excel/assignment%20${i}.pdf" download class="flex justify-between py-2 px-3 bg-white rounded-lg border border-slate-200 font-semibold text-slate-700"><span>Assignment ${i}</span> <i class="fa-solid fa-download text-blue-700"></i></a>`;
+        }
+        excelList.innerHTML = eHtml;
+      }
+
+      // Special Student Notes Database (All 13 downloadable PDFs)
+      const NOTES = [
+        { title: 'Basic Computers', desc: 'Beginner-friendly computer fundamentals', file: BASE_URL + 'study/computer.pdf', size: '1.26 MB', cat: 'office', icon: 'fa-file-pdf', color: 'bg-red-100 text-red-600', courses: ['ADCA', 'DCA', 'BCC'] },
+        { title: 'Generations of Computer', desc: 'Evolution of computer hardware & systems', file: BASE_URL + 'study/generation.pdf', size: '914 KB', cat: 'office', icon: 'fa-file-pdf', color: 'bg-red-100 text-red-600', courses: ['ADCA', 'DCA', 'BCC'] },
+        { title: 'Microsoft Word', desc: 'Document creation & formatting notes', file: BASE_URL + 'study/ms%20word.pdf', size: '867 KB', cat: 'office', icon: 'fa-file-word', color: 'bg-slate-100 text-blue-800 border border-slate-200', courses: ['ADCA', 'DCA', 'BCC'] },
+        { title: 'Microsoft Excel', desc: 'Formulas, charts & data handling', file: BASE_URL + 'study/excel.pdf', size: '0.98 MB', cat: 'office', icon: 'fa-file-excel', color: 'bg-slate-100 text-blue-800 border border-slate-200', courses: ['ADCA', 'DCA', 'BCC', 'Tally'] },
+        { title: 'Microsoft PowerPoint', desc: 'Slide design & presentation notes', file: BASE_URL + 'study/ms%20powerpoint.pdf', size: '4.58 MB', cat: 'office', icon: 'fa-file-powerpoint', color: 'bg-orange-100 text-orange-600', courses: ['ADCA', 'DCA', 'BCC'] },
+        { title: 'Microsoft DOS', desc: 'Command line interface & DOS commands', file: BASE_URL + 'study/ms%20dos.pdf', size: '1.00 MB', cat: 'office', icon: 'fa-terminal', color: 'bg-slate-200 text-slate-700', courses: ['ADCA', 'DCA'] },
+        { title: 'Computer Networking', desc: 'LAN, WAN, topologies & network protocols', file: BASE_URL + 'study/networking.pdf', size: '1.14 MB', cat: 'office', icon: 'fa-network-wired', color: 'bg-sky-100 text-sky-600', courses: ['ADCA', 'DCA'] },
+        { title: 'Tally Prime with GST', desc: 'Complete accounting, vouchers & GST returns', file: BASE_URL + 'study/tally.pdf', size: '662 KB', cat: 'accounting', icon: 'fa-calculator', color: 'bg-amber-100 text-amber-700', courses: ['ADCA', 'Tally'] },
+        { title: 'Web Development', desc: 'HTML5, CSS3 & JavaScript fundamentals', file: BASE_URL + 'study/web.pdf', size: '727 KB', cat: 'coding', icon: 'fa-code', color: 'bg-slate-100 text-blue-800 border border-slate-200', courses: ['ADCA', 'Web'] },
+        { title: 'Java Programming', desc: 'Core Java OOPs, syntax & lab programs', file: BASE_URL + 'study/java.pdf', size: '1.42 MB', cat: 'coding', icon: 'fa-brands fa-java', color: 'bg-red-100 text-red-700', courses: ['ADCA', 'Web'] },
+        { title: 'SQL (DBMS)', desc: 'Relational databases & SQL queries', file: BASE_URL + 'study/sql.pdf', size: '640 KB', cat: 'coding', icon: 'fa-database', color: 'bg-cyan-100 text-cyan-600', courses: ['ADCA', 'Web'] },
+        { title: 'Stenography Practical', desc: 'Dictation & practical shorthand exercises', file: BASE_URL + 'study/steno%20practical.pdf', size: '1.26 MB', cat: 'steno', icon: 'fa-pen-nib', color: 'bg-slate-100 text-blue-800 border border-slate-200', courses: ['Stenography'] },
+        { title: 'Shorthand Book', desc: 'Complete shorthand rules & speed guide', file: BASE_URL + 'study/shorthand.pdf', size: '1.26 MB', cat: 'steno', icon: 'fa-book', color: 'bg-slate-100 text-blue-800 border border-slate-200', courses: ['Stenography'] }
+      ];
+
+      // Check if student logged in via index.html to highlight their course notes & update back button
+      const hasPwaSession = !!localStorage.getItem('skyline-pwa-student-session');
+      const backPill = document.getElementById('back-portal-pill');
+      const drawerPortalLink = document.querySelector('.drawer-nav a[href="index.html"] span');
+      if (hasPwaSession) {
+        if (backPill) backPill.innerHTML = '<i class="fa-solid fa-arrow-left"></i> Dashboard';
+        if (drawerPortalLink) drawerPortalLink.textContent = 'Student Dashboard';
+      }
+      const enrolledCourse = localStorage.getItem('skyline_student_course') || '';
+      const courseKey = enrolledCourse.split(' ')[0];
+
+      if (courseKey) {
+        const pill = document.getElementById('enrolled-pill');
+        const recTab = document.getElementById('rec-tab');
+        if (pill) {
+          pill.textContent = 'Course: ' + courseKey;
+          pill.classList.remove('hidden');
+        }
+        if (recTab) recTab.classList.remove('hidden');
+      }
+
+      let activeCat = 'all';
+      let searchQuery = '';
+
+      const grid = document.getElementById('notes-grid');
+      const countEl = document.getElementById('notes-count');
+
+      function renderNotes() {
+        const filtered = NOTES.filter(n => {
+          const isRec = courseKey && n.courses.includes(courseKey);
+          const matchesCat =
+            activeCat === 'all' ||
+            (activeCat === 'recommended' && isRec) ||
+            n.cat === activeCat;
+          const q = searchQuery.toLowerCase();
+          const matchesSearch = !q || n.title.toLowerCase().includes(q) || n.desc.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        countEl.textContent = `Showing ${filtered.length} PDF${filtered.length === 1 ? '' : 's'}`;
+
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="card-mobile text-center py-8 text-slate-500 text-sm font-medium">No notes matched "${searchQuery}". Try another keyword.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(n => {
+          const isRec = courseKey && n.courses.includes(courseKey);
+          const iconPrefix = n.icon.startsWith('fa-brands') ? '' : 'fa-solid ';
+          return `
+            <div class="note-card ${isRec ? 'highlighted' : ''}">
+              <div class="note-left">
+                <div class="note-icon">
+                  <i class="${iconPrefix}${n.icon}"></i>
+                </div>
+                <div class="note-info">
+                  <div class="note-title">
+                    ${n.title}
+                    ${isRec ? '<span class="rec-badge">Enrolled</span>' : ''}
+                  </div>
+                  <div class="note-desc">${n.desc}</div>
+                  <span class="note-meta">PDF &bull; ${n.size}</span>
+                </div>
+              </div>
+              <a href="${n.file}" download class="note-dl-btn">
+                <i class="fa-solid fa-download"></i>
+                <span>Download</span>
+              </a>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.f-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.f-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCat = btn.dataset.cat;
+          renderNotes();
+        });
+      });
+
+      const searchInput = document.getElementById('note-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value.trim();
+          renderNotes();
+        });
+      }
+
+      renderNotes();
+    });
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+
+</html>
