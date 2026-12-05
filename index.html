@@ -1170,6 +1170,80 @@
     @keyframes nmIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
     @media (min-width: 600px) { .nm-back { align-items: center; } }
     @media (prefers-reduced-motion: reduce) { .notice-body { transition: none; } .nm-card { animation: none; } }
+
+    /* ---------- Notifications (bell + panel) ---------- */
+    .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .bell-btn[hidden], .np-back[hidden], .np-toast[hidden], .np-badge[hidden] { display: none !important; }
+    .bell-btn {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      width: 42px; height: 42px; border-radius: 11px; border: 1px solid #e2e8f0; background: #f8fafc;
+      color: #0f172a; cursor: pointer; flex-shrink: 0; transition: background .15s, transform .1s;
+    }
+    .bell-btn:active { transform: scale(.94); background: #e2e8f0; }
+    .bell-btn svg { width: 21px; height: 21px; fill: currentColor; }
+    .np-badge {
+      position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px;
+      border-radius: 99px; background: #dc2626; color: #fff; border: 2px solid #fff;
+      font: 800 10.5px/16px "Plus Jakarta Sans", system-ui, sans-serif; text-align: center;
+    }
+    .np-back { position: fixed; inset: 0; z-index: 110; background: rgba(15, 23, 42, .45); display: flex; justify-content: flex-end; }
+    .np-panel {
+      width: min(420px, 100%); height: 100%; background: #fff; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-lg); animation: npIn .22s ease-out;
+      padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .np-head { display: flex; align-items: center; gap: 8px; padding: 14px 14px 12px 16px; border-bottom: 1px solid var(--line); }
+    .np-head h2 { flex: 1; font-size: 1.1rem; font-weight: 800; }
+    .np-link {
+      border: 0; background: none; color: var(--blue-hi); font: 700 13px "Plus Jakarta Sans", system-ui, sans-serif;
+      cursor: pointer; padding: 8px 6px; border-radius: 8px;
+    }
+    .np-link:disabled { color: #94a3b8; cursor: default; }
+    .np-x {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: #64748b;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .np-x svg { width: 18px; height: 18px; fill: currentColor; }
+    .np-list { list-style: none; margin: 0; padding: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+    .np-item {
+      display: flex; gap: 12px; width: 100%; text-align: left; padding: 13px 16px; border: 0; border-bottom: 1px solid #f1f5f9;
+      background: #fff; font: inherit; color: inherit; cursor: pointer; align-items: flex-start;
+    }
+    .np-item.unread { background: #eff6ff; }
+    .np-ico {
+      flex: none; width: 38px; height: 38px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+      background: #e2e8f0; color: #334155;
+    }
+    .np-ico svg { width: 20px; height: 20px; fill: currentColor; }
+    .np-ico.t-attendance { background: #dcfce7; color: #15803d; }
+    .np-ico.t-password { background: #fef3c7; color: #b45309; }
+    .np-ico.t-certificate { background: #dbeafe; color: #1d4ed8; }
+    .np-ico.t-id_card { background: #e0e7ff; color: #4338ca; }
+    .np-ico.t-assignment { background: #fae8ff; color: #a21caf; }
+    .np-ico.t-holiday { background: #ffedd5; color: #c2410c; }
+    .np-ico.t-timing { background: #cffafe; color: #0e7490; }
+    .np-ico.t-notice { background: #fef9c3; color: #a16207; }
+    .np-ico.t-absence { background: #fee2e2; color: #b91c1c; }
+    .np-txt { flex: 1; min-width: 0; }
+    .np-txt b { display: block; font-size: 14px; font-weight: 800; line-height: 1.3; }
+    .np-txt span { display: block; font-size: 13.5px; color: #475569; margin-top: 2px; word-break: break-word; }
+    .np-txt time { display: block; font-size: 11.5px; color: var(--mut); margin-top: 4px; }
+    .np-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #2563eb; margin-top: 6px; }
+    .np-empty { padding: 48px 24px; text-align: center; color: var(--mut); font-size: 14px; }
+    .np-foot { padding: 10px 16px; border-top: 1px solid var(--line); text-align: center; }
+    .np-note { font-size: 12.5px; color: var(--mut); line-height: 1.5; }
+    .np-toast {
+      position: fixed; z-index: 115; left: 12px; right: 12px; max-width: 420px; margin: 0 auto;
+      top: calc(env(safe-area-inset-top, 0px) + 70px); background: #0f172a; color: #fff; border-radius: 14px;
+      padding: 12px 14px; box-shadow: var(--shadow-lg); display: flex; gap: 10px; align-items: flex-start;
+      cursor: pointer; border: 0; text-align: left; font: inherit; animation: npToast .25s ease-out;
+    }
+    .np-toast b { display: block; font-size: 13.5px; }
+    .np-toast span { display: block; font-size: 12.5px; opacity: .85; margin-top: 1px; }
+    .np-toast svg { flex: none; width: 20px; height: 20px; fill: #fbbf24; margin-top: 1px; }
+    @keyframes npIn { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes npToast { from { transform: translateY(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .np-panel, .np-toast { animation: none; } }
   </style>
 </head>
 
@@ -1248,6 +1322,12 @@
           </span>
         </a>
       </div>
+      <div class="header-right">
+        <button class="bell-btn" id="np-bell" type="button" aria-label="Notifications" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span class="np-badge" id="np-badge" aria-hidden="true" hidden></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1276,6 +1356,20 @@
   </div>
 
   <main id="app" style="flex:1;display:flex;flex-direction:column"></main>
+
+  <!-- Notifications panel -->
+  <div id="np-back" class="np-back" hidden>
+    <aside class="np-panel" id="np-panel" role="dialog" aria-modal="true" aria-labelledby="np-title">
+      <div class="np-head">
+        <h2 id="np-title">Notifications</h2>
+        <button type="button" class="np-link" id="np-all" disabled>Mark all read</button>
+        <button type="button" class="np-x" id="np-close" aria-label="Close notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      </div>
+      <ul class="np-list" id="np-list" aria-live="polite"></ul>
+      <div class="np-foot" id="np-foot" hidden><button type="button" class="np-link" id="np-enable">Turn on alerts on this device</button><p class="np-note" id="np-note" hidden></p></div>
+    </aside>
+  </div>
+  <button type="button" class="np-toast" id="np-toast" hidden></button>
 
   <!-- Full notice reader -->
   <div id="nm" class="nm-back" hidden>
@@ -1675,8 +1769,308 @@
         return { start: start, stop: stop, refresh: fetchNotices };
       })();
 
+
+      /* ---------- STUDENT NOTIFICATIONS (bell) ---------- */
+      const notifs = (function () {
+        const POLL_MS = 120000, LIMIT = 40, TOAST_MS = 5000;
+        // Paste the PUBLIC key from `npx web-push generate-vapid-keys` (never the private one).
+        const VAPID_PUBLIC = 'BMfg8qPGqq7fadM_wQJRPSyRDMvTxXQwNM0g0yOY1pQRe71hqLl5JuptXu07qK3VJmOw7u7dfp-k_oiixhMwWbU';
+        const bell = $('#np-bell'), badge = $('#np-badge'), back = $('#np-back'), listEl = $('#np-list');
+        const markAllBtn = $('#np-all'), closeB = $('#np-close'), toastEl = $('#np-toast');
+        const foot = $('#np-foot'), enableBtn = $('#np-enable');
+        const BELL = 'M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z';
+        const ICONS = {
+          attendance: 'M16.53 11.06L15.47 10l-4.88 4.88-2.12-2.12-1.06 1.06L10.59 17l5.94-5.94zM19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z',
+          password: 'M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z',
+          certificate: 'M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z',
+          id_card: 'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM9 7.5a2.25 2.25 0 1 1 0 4.5 2.25 2.25 0 0 1 0-4.5zM13 17H5v-.75C5 14.75 7.5 14 9 14s4 .75 4 2.25V17zm6-3h-4v-1.5h4V14zm0-3h-4V9.5h4V11z',
+          assignment: 'M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z',
+          holiday: 'M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z',
+          timing: 'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z',
+          absence: 'M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z'
+        };
+        function svg(type) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICONS[type] || BELL) + '"/></svg>'; }
+
+        let uid = null, items = [], started = false, inflight = false, channel = null;
+        let pollTimer = null, rtTimer = null, toastTimer = null, isOpen = false, lastFocus = null, firstLoad = true;
+
+        function ago(iso) {
+          const t = new Date(iso).getTime();
+          if (isNaN(t)) return '';
+          const m = Math.floor((Date.now() - t) / 60000);
+          if (m < 1) return 'Just now';
+          if (m < 60) return m + ' min ago';
+          const h = Math.floor(m / 60);
+          if (h < 24) return h + ' hr ago';
+          const d = Math.floor(h / 24);
+          if (d < 7) return d + (d === 1 ? ' day ago' : ' days ago');
+          return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function unread() { return items.filter(function (n) { return !n.is_read; }).length; }
+
+        function renderBadge() {
+          const c = unread();
+          badge.hidden = c === 0;
+          badge.textContent = c > 9 ? '9+' : String(c);
+          bell.setAttribute('aria-label', c ? 'Notifications, ' + c + ' unread' : 'Notifications');
+          markAllBtn.disabled = c === 0;
+        }
+
+        function renderList() {
+          if (!items.length) {
+            listEl.innerHTML = '<li class="np-empty">You\u2019re all caught up.<br>New updates about attendance, certificates, assignments and timings will show up here.</li>';
+          } else {
+            listEl.innerHTML = items.map(function (n) {
+              return '<li><button type="button" class="np-item' + (n.is_read ? '' : ' unread') + '" data-id="' + esc(n.id) + '">' +
+                '<span class="np-ico t-' + esc(n.type) + '">' + svg(n.type) + '</span>' +
+                '<span class="np-txt"><b>' + esc(n.title) + '</b>' + (n.message ? '<span>' + esc(n.message) + '</span>' : '') + '<time>' + esc(ago(n.created_at)) + '</time></span>' +
+                (n.is_read ? '' : '<span class="np-dot" aria-label="Unread"></span>') + '</button></li>';
+            }).join('');
+          }
+          renderBadge();
+        }
+
+        function render() { renderBadge(); if (isOpen) renderList(); }
+
+        function canAskPermission() { return 'Notification' in window && Notification.permission === 'default'; }
+
+        /* ----- Web Push (alerts when the site is closed) ----- */
+        function pushSupported() {
+          return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && VAPID_PUBLIC.indexOf('PASTE') !== 0;
+        }
+        function b64ToU8(b64) {
+          const pad = '='.repeat((4 - b64.length % 4) % 4);
+          const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+          const out = new Uint8Array(raw.length);
+          for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+          return out;
+        }
+        function offKey() { return 'skyline_alerts_off_' + uid; }
+        function alertsOff() { try { return !!localStorage.getItem(offKey()); } catch (e) { return false; } }
+        function setOff(v) { try { if (v) localStorage.setItem(offKey(), '1'); else localStorage.removeItem(offKey()); } catch (e) { } }
+
+        async function refreshAlertUI() {
+          if (!('Notification' in window)) { foot.hidden = true; return; }
+          foot.hidden = false;
+          const note = $('#np-note');
+          if (Notification.permission === 'denied') {
+            enableBtn.hidden = true;
+            note.hidden = false;
+            note.textContent = 'Alerts are blocked for this site. Allow notifications in your browser or phone settings to turn them on.';
+            return;
+          }
+          note.hidden = true;
+          enableBtn.hidden = false;
+          let on = Notification.permission === 'granted' && !alertsOff();
+          if (on && pushSupported()) {
+            try {
+              const reg = await navigator.serviceWorker.ready;
+              on = !!(await reg.pushManager.getSubscription());
+            } catch (e) { }
+          }
+          enableBtn.textContent = on ? 'Turn off alerts on this device' : 'Turn on alerts on this device';
+          enableBtn.setAttribute('data-on', on ? '1' : '0');
+        }
+
+        async function syncPush() {
+          if (!pushSupported() || Notification.permission !== 'granted' || !uid || alertsOff()) return;
+          try {
+            const reg = await navigator.serviceWorker.ready;
+            let sub = await reg.pushManager.getSubscription();
+            if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC) });
+            const j = sub.toJSON();
+            await db.rpc('save_push_subscription', {
+              p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth,
+              p_ua: String(navigator.userAgent || '').slice(0, 200)
+            });
+          } catch (e) { }
+        }
+        async function unregister(unsub) {
+          try {
+            if (!('serviceWorker' in navigator)) return;
+            const reg = await navigator.serviceWorker.getRegistration();
+            const sub = reg && reg.pushManager ? await reg.pushManager.getSubscription() : null;
+            if (sub) {
+              await db.rpc('delete_push_subscription', { p_endpoint: sub.endpoint });
+              if (unsub) await sub.unsubscribe();
+            }
+          } catch (e) { }
+        }
+
+        function showToast(n) {
+          if (isOpen || !n) return;
+          toastEl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + BELL + '"/></svg><div><b>' + esc(n.title) + '</b>' + (n.message ? '<span>' + esc(n.message) + '</span>' : '') + '</div>';
+          toastEl.hidden = false;
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toastEl.hidden = true; }, TOAST_MS);
+          try {
+            if ('Notification' in window && Notification.permission === 'granted' && document.hidden && !alertsOff()) {
+              new Notification(n.title, { body: n.message || '', icon: 'apple-touch-icon.png', tag: 'sk-' + n.id });
+            }
+          } catch (e) { }
+        }
+
+        async function fetchAll() {
+          if (!started || inflight || !uid || navigator.onLine === false) return;
+          inflight = true;
+          try {
+            const r = await db.from('student_notifications')
+              .select('id,type,title,message,is_read,created_at')
+              .eq('student_id', uid)
+              .order('created_at', { ascending: false })
+              .limit(LIMIT);
+            if (!started || r.error) return;
+            const known = {};
+            items.forEach(function (n) { known[n.id] = true; });
+            const fresh = (r.data || []).filter(function (n) { return !known[n.id] && !n.is_read; });
+            items = r.data || [];
+            render();
+            if (!firstLoad && fresh.length) showToast(fresh[0]);
+            firstLoad = false;
+          } catch (e) {
+          } finally {
+            inflight = false;
+          }
+        }
+
+        function onRealtime(payload) {
+          if (payload && payload.eventType === 'INSERT' && payload.new) {
+            const n = payload.new;
+            // A re-marked attendance replaces the older one, so drop any stale copy first.
+            items = items.filter(function (x) { return x.id !== n.id; });
+            items.unshift(n);
+            items = items.slice(0, LIMIT);
+            render();
+            showToast(n);
+          } else {
+            clearTimeout(rtTimer);
+            rtTimer = setTimeout(fetchAll, 400);
+          }
+        }
+
+        function subscribe() {
+          try {
+            channel = db.channel('student-notifs-' + uid)
+              .on('postgres_changes', { event: '*', schema: 'public', table: 'student_notifications', filter: 'student_id=eq.' + uid }, onRealtime)
+              .subscribe();
+          } catch (e) { channel = null; }
+        }
+
+        async function markRead(id) {
+          const n = items.find(function (x) { return x.id === id; });
+          if (!n || n.is_read) return;
+          n.is_read = true;
+          render();
+          try { await db.from('student_notifications').update({ is_read: true }).eq('id', id).eq('student_id', uid); } catch (e) { }
+        }
+
+        async function markAll() {
+          if (!unread()) return;
+          items.forEach(function (n) { n.is_read = true; });
+          render();
+          try { await db.from('student_notifications').update({ is_read: true }).eq('student_id', uid).eq('is_read', false); } catch (e) { }
+        }
+
+        function openPanel() {
+          if (isOpen) return;
+          isOpen = true;
+          toastEl.hidden = true;
+          back.hidden = false;
+          document.body.style.overflow = 'hidden';
+          lastFocus = document.activeElement;
+          refreshAlertUI();
+          renderList();
+          closeB.focus();
+          pushOverlay(closePanelUI);
+          fetchAll();
+        }
+
+        function closePanelUI() {
+          if (!isOpen) return;
+          isOpen = false;
+          back.hidden = true;
+          document.body.style.overflow = '';
+          if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { } }
+        }
+
+        function closePanel() {
+          if (!isOpen) return;
+          closePanelUI();
+          dropOverlay(closePanelUI);
+        }
+
+        function onVis() { if (!document.hidden) fetchAll(); }
+        function onOnline() { fetchAll(); }
+
+        bell.onclick = function () { isOpen ? closePanel() : openPanel(); };
+        closeB.onclick = closePanel;
+        back.addEventListener('click', function (e) { if (e.target === back) closePanel(); });
+        markAllBtn.onclick = markAll;
+        toastEl.onclick = function () { toastEl.hidden = true; openPanel(); };
+        listEl.addEventListener('click', function (e) {
+          const b = e.target.closest('.np-item');
+          if (b) markRead(b.getAttribute('data-id'));
+        });
+        enableBtn.onclick = async function () {
+          enableBtn.disabled = true;
+          try {
+            if (enableBtn.getAttribute('data-on') === '1') {
+              setOff(true);
+              await unregister(true);
+            } else {
+              if (Notification.permission === 'default') await Notification.requestPermission();
+              if (Notification.permission === 'granted') { setOff(false); await syncPush(); }
+            }
+          } catch (e) { }
+          enableBtn.disabled = false;
+          refreshAlertUI();
+        };
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && isOpen) closePanel();
+        });
+
+        async function start() {
+          if (started) { fetchAll(); return; }
+          try {
+            const r = await db.auth.getSession();
+            uid = r.data && r.data.session ? r.data.session.user.id : null;
+          } catch (e) { uid = null; }
+          if (!uid || started) return;
+          started = true;
+          firstLoad = true;
+          items = [];
+          bell.hidden = false;
+          renderBadge();
+          fetchAll();
+          subscribe();
+          syncPush();
+          pollTimer = setInterval(function () { if (!document.hidden) fetchAll(); }, POLL_MS);
+          document.addEventListener('visibilitychange', onVis);
+          window.addEventListener('online', onOnline);
+        }
+
+        function stop() {
+          closePanel();
+          started = false;
+          uid = null;
+          clearInterval(pollTimer); pollTimer = null;
+          clearTimeout(rtTimer);
+          clearTimeout(toastTimer);
+          document.removeEventListener('visibilitychange', onVis);
+          window.removeEventListener('online', onOnline);
+          if (channel) { try { db.removeChannel(channel); } catch (e) { } channel = null; }
+          items = [];
+          bell.hidden = true;
+          toastEl.hidden = true;
+          badge.hidden = true;
+        }
+
+        return { start: start, stop: stop, refresh: fetchAll, unregister: unregister };
+      })();
+
       db.auth.onAuthStateChange(function (event) {
-        if (event === 'SIGNED_OUT') notices.stop();
+        if (event === 'SIGNED_OUT') { notices.stop(); notifs.stop(); }
       });
 
       function chrome(on) {
@@ -1684,10 +2078,11 @@
         if (navLoginLink) {
           navLoginLink.querySelector('span').textContent = on ? 'Student Dashboard' : 'Student Login';
         }
-        if (on) notices.start(); else notices.stop();
+        if (on) { notices.start(); notifs.start(); } else { notices.stop(); notifs.stop(); }
       }
 
       async function logout() {
+        await notifs.unregister();
         await db.auth.signOut();
         CURRENT_STUDENT = null;
         localStorage.removeItem('skyline_student_course');
